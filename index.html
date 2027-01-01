@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>南一版六上數學 5～8單元 快樂複習網（學障友善版）</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Nunito for clear readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --border-soft: #e2e8f0;
+    }
+    body.eye-care {
+      --bg-main: #faf6ed;
+      --bg-card: #fffdf8;
+      --text-main: #2d2a26;
+      --text-sub: #5c564e;
+      --border-soft: #e8dec8;
+    }
+    body {
+      font-family: 'Noto Sans TC', 'Nunito', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-surface {
+      background-color: var(--bg-card);
+      border-color: var(--border-soft);
+    }
+    /* Font size accessibility modes */
+    body.font-normal { font-size: 16px; }
+    body.font-large { font-size: 19px; }
+    body.font-xlarge { font-size: 22px; }
+    body.font-large .q-text { font-size: 1.35rem; line-height: 1.85; }
+    body.font-xlarge .q-text { font-size: 1.55rem; line-height: 1.9; }
+
+    /* Smooth animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(249,115,22,0.5)); }
+      50% { filter: drop-shadow(0 0 8px rgba(249,115,22,0.95)); }
+    }
+    .glow-orange { animation: pulseGlow 1.5s infinite; }
+
+    /* Touch-friendly range slider */
+    input[type="range"] {
+      height: 12px;
+      border-radius: 999px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+  </style>
+</head>
+<body class="eye-care font-normal min-h-screen flex flex-col">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-40 card-surface border-b shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo & Title -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-md">
+          🦉
+        </div>
+        <div>
+          <h1 class="font-black text-lg sm:text-xl leading-tight text-indigo-700">南一版六上數學 5～8單元</h1>
+          <p class="text-xs text-slate-500 font-medium">圖解動畫 × 口訣記憶 × 平板複習小幫手</p>
+        </div>
+      </div>
+
+      <!-- Accessibility & Share Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="btn-font" onclick="cycleFontSize()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-1" title="切換字體大小">
+          <span>🔤</span><span id="font-label">字體:標準</span>
+        </button>
+        <button id="btn-eyecare" onclick="toggleEyeCare()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition flex items-center gap-1" title="切換護眼背景">
+          <span>🌙</span><span id="eyecare-label">護眼柔光</span>
+        </button>
+        <button onclick="openShareModal()" class="px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-sm transition flex items-center gap-1">
+          <span>📱</span><span class="hidden sm:inline">平板分享/備份</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs (Big Touch Targets for Tablets) -->
+    <nav class="max-w-6xl mx-auto px-2 sm:px-6 pb-2.5 flex gap-1.5 sm:gap-2 overflow-x-auto">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-tab flex-1 min-w-[84px] py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-1.5">
+        <span>🏠</span><span>總覽</span>
+      </button>
+      <button onclick="switchTab('notes')" data-tab="notes" class="nav-tab flex-1 min-w-[96px] py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-1.5">
+        <span>📖</span><span>重點口訣</span>
+      </button>
+      <button onclick="switchTab('anim')" data-tab="anim" class="nav-tab flex-1 min-w-[96px] py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-1.5">
+        <span>🎬</span><span>動畫教室</span>
+      </button>
+      <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-tab flex-1 min-w-[96px] py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-1.5">
+        <span>✏️</span><span>題庫練習</span>
+      </button>
+      <button onclick="switchTab('stats')" data-tab="stats" class="nav-tab flex-1 min-w-[96px] py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-1.5">
+        <span>📈</span><span>成績曲線</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== 主要內容區 ==================== -->
+  <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 pb-16">
+    <!-- Dynamic views injected here -->
+  </main>
+
+  <!-- ==================== 彈跳視窗：動畫快速解說 Modal ==================== -->
+  <div id="anim-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-3 sm:p-6">
+    <div class="card-surface rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 p-4 sm:p-6 animate-fade">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 id="anim-modal-title" class="text-xl font-black text-indigo-700 flex items-center gap-2">🎬 互動動畫解說</h3>
+        <button onclick="closeAnimModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-xl flex items-center justify-center">✕</button>
+      </div>
+      <div id="anim-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈跳視窗：平板分享與紀錄備份 Modal ==================== -->
+  <div id="share-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-3 sm:p-6">
+    <div class="card-surface rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 p-5 sm:p-6 animate-fade">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 class="text-xl font-black text-emerald-700">📱 分享到平板 ＆ 學習紀錄備份</h3>
+        <button onclick="closeShareModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-xl flex items-center justify-center">✕</button>
+      </div>
+      <div class="space-y-4 text-sm sm:text-base">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <p class="font-bold text-emerald-900 mb-1">💡 怎麼在平板上像 App 一樣使用？</p>
+          <ol class="list-decimal list-inside space-y-1 text-emerald-800 text-sm">
+            <li>將這個網頁檔案（或網址）傳到 iPad / Android 平板並用瀏覽器開啟。</li>
+            <li><b>iPad (Safari)</b>：點選上方「分享」圖示 → 選擇「<b>加入主畫面</b>」。</li>
+            <li><b>Android (Chrome)</b>：點選右上角「⋮」→ 選擇「<b>加到主畫面</b>」。</li>
+            <li>所有練習紀錄與成績曲線都會自動保存在平板裡，不用登入帳號！</li>
+          </ol>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 space-y-2">
+          <p class="font-bold text-blue-900">🔗 複製目前網址分享</p>
+          <div class="flex gap-2">
+            <input id="share-url-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl border bg-white text-sm text-slate-600" />
+            <button onclick="copyShareUrl()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">複製</button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+          <p class="font-bold text-amber-900">💾 匯出 / 匯入學習紀錄（跨裝置轉移）</p>
+          <p class="text-xs text-amber-800">老師或家長可以複製下方紀錄碼，貼到另一台平板匯入，就能同步成績曲線。</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportRecords()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">📋 複製紀錄碼</button>
+            <button onclick="toggleImportBox()" class="px-4 py-2 rounded-xl bg-white border border-amber-400 text-amber-800 font-bold text-sm">📥 貼上匯入</button>
+          </div>
+          <div id="import-box" class="hidden pt-2 space-y-2">
+            <textarea id="import-textarea" rows="3" placeholder="請在此貼上先前複製的紀錄碼..." class="w-full p-2.5 rounded-xl border text-xs bg-white"></textarea>
+            <button onclick="importRecords()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">確認匯入紀錄</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈跳視窗：確認對話框（取代 confirm） ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+    <div class="card-surface rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 text-center space-y-4 animate-fade">
+      <div class="text-4xl">🤔</div>
+      <h3 id="confirm-title" class="text-lg font-black">確定要執行嗎？</h3>
+      <p id="confirm-msg" class="text-sm text-slate-600"></p>
+      <div class="flex gap-3 justify-center pt-2">
+        <button onclick="closeConfirmModal(false)" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-bold">取消</button>
+        <button onclick="closeConfirmModal(true)" class="flex-1 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Toast 訊息提示 ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-800 text-white font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300 text-sm sm:text-base">
+    提示訊息
+  </div>
+
+  <!-- ==================== JavaScript 完整邏輯與120題題庫 ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. 單元定義與學障友善「知識重點記憶卡」資料
+     *************************************************************************/
+    const UNITS = [
+      {
+        id: 5,
+        shortTitle: "第5單元",
+        title: "比和比值",
+        subtitle: "認識比、比值、最簡單整數比、正比應用",
+        icon: "🧃",
+        color: "blue",
+        bgGrad: "from-blue-500 to-cyan-500",
+        lightBg: "bg-blue-50",
+        borderCol: "border-blue-200",
+        textCol: "text-blue-700",
+        animType: "ratio",
+        nodes: [
+          {
+            code: "5-1",
+            name: "認識比與比值",
+            mnemonic: "🎯 口訣：「比值」就是「前面 ÷ 後面」！",
+            steps: [
+              "寫成「甲 ： 乙」時，前面的叫【前項】，後面的叫【後項】。",
+              "算「比值」只要把冒號（：）變成除號（÷）→ 前項 ÷ 後項。",
+              "比值可以用【分數】或【小數】表示，例如 3：4 的比值是 3/4（或 0.75）。"
+            ],
+            trapWrong: "把 2：5 的比值算成 5 ÷ 2 = 2.5（前後顛倒了！）",
+            trapRight: "記住「前除後」：2：5 的比值 = 2 ÷ 5 = 2/5（或 0.4）。"
+          },
+          {
+            code: "5-2",
+            name: "相等的比與最簡單整數比",
+            mnemonic: "🎯 口訣：前項、後項「同乘」或「同除」同一個數，味道不變！",
+            steps: [
+              "就像泡奶茶：2杯紅茶配3杯牛奶，放大2倍變 4杯配6杯，喝起來一樣甜！",
+              "【最簡單整數比】就是把前後兩項除以最大公因數，除到不能再約分為止。",
+              "遇到小數先「同乘10或100」變整數；遇到分數先「同乘分母最小公倍數」變整數。"
+            ],
+            trapWrong: "把 2：3 前後各「加 2」變成 4：5，以為是相等的比。",
+            trapRight: "相等的比只能用「乘」或「除」，絕對不能用加或減！"
+          },
+          {
+            code: "5-3",
+            name: "比的應用與正比",
+            mnemonic: "🎯 口訣：先找「幾倍」或「1份是多少」，答案馬上出來！",
+            steps: [
+              "【找倍數法】紅球：藍球 = 2：3，如果紅球有 10 顆（2×5），那藍球也要 ×5 = 15 顆。",
+              "【總和分配法】共有 20 顆糖按 2：3 分給兩人 → 總共 2+3=5 份，1份=20÷5=4顆。",
+              "【正比】當甲變成 2 倍、3 倍，乙也跟著變 2 倍、3 倍，而且「比值都一樣」，就是正比！"
+            ],
+            trapWrong: "以為哥哥大弟弟 3 歲，兩人年齡成正比。",
+            trapRight: "年齡是「差」不變，不是「比值」不變，所以年齡【不成正比】喔！"
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "第6單元",
+        title: "扇形的弧長和面積",
+        subtitle: "圓心角、幾分之幾圓、弧長周長、扇形面積",
+        icon: "🍕",
+        color: "orange",
+        bgGrad: "from-orange-500 to-amber-500",
+        lightBg: "bg-orange-50",
+        borderCol: "border-orange-200",
+        textCol: "text-orange-700",
+        animType: "sector",
+        nodes: [
+          {
+            code: "6-1",
+            name: "認識扇形與幾分之幾圓",
+            mnemonic: "🎯 口訣：圓心角 ÷ 360° ＝ 幾分之幾圓！",
+            steps: [
+              "扇形像一片披薩，由「兩條半徑」和「一段弧」圍成，中間的角叫【圓心角】。",
+              "一個完整的圓是 360°。背起來超好用：",
+              "180°＝1/2圓、120°＝1/3圓、90°＝1/4圓、60°＝1/6圓、45°＝1/8圓。"
+            ],
+            trapWrong: "看到圓內隨便切一刀的圖形，都以為是扇形。",
+            trapRight: "扇形的尖角一定要剛好頂在【圓心】上，兩邊必須是【半徑】！"
+          },
+          {
+            code: "6-2",
+            name: "扇形的弧長與周長",
+            mnemonic: "🎯 口訣：弧長是「彎彎的線」；周長別忘「＋ 2 條半徑」！",
+            steps: [
+              "【步驟1】先算整個圓周長 ＝ 直徑 × 3.14（記得：直徑 ＝ 半徑 × 2）。",
+              "【步驟2】算「弧長」＝ 圓周長 × 幾分之幾圓。",
+              "【步驟3】算「扇形周長」＝ 弧長 ＋ 半徑 ＋ 半徑（想像螞蟻繞披薩外圍走一圈！）。"
+            ],
+            trapWrong: "算扇形周長時，只算了弧長就寫答案，忘記加上兩條直直的半徑！",
+            trapRight: "周長要「圍起來一圈」：彎彎的弧長 ＋ 左邊半徑 ＋ 右邊半徑！"
+          },
+          {
+            code: "6-3",
+            name: "扇形的面積與應用",
+            mnemonic: "🎯 口訣：半徑 × 半徑 × 3.14 × 幾分之幾圓！",
+            steps: [
+              "【步驟1】先找「半徑」（如果題目給直徑，記得先 ÷ 2！）。",
+              "【步驟2】算整個圓面積 ＝ 半徑 × 半徑 × 3.14。",
+              "【步驟3】乘上「幾分之幾圓」（圓心角 ÷ 360°），就是扇形面積！"
+            ],
+            trapWrong: "把圓面積算成「直徑 × 3.14」，和圓周長搞混了。",
+            trapRight: "面積是平面的，要「半徑 × 半徑」乘兩次，再 × 3.14！"
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "第7單元",
+        title: "速率",
+        subtitle: "距離時間速率公式、秒速分速時速換算、應用",
+        icon: "🚗",
+        color: "emerald",
+        bgGrad: "from-emerald-500 to-teal-500",
+        lightBg: "bg-emerald-50",
+        borderCol: "border-emerald-200",
+        textCol: "text-emerald-700",
+        animType: "speed",
+        nodes: [
+          {
+            code: "7-1",
+            name: "距離、時間與速率公式",
+            mnemonic: "🎯 口訣：魔法三角形「上距、下速時」— 遮誰就算誰！",
+            steps: [
+              "速率就是「每1單位時間跑多遠」（例如：每小時跑60公里）。",
+              "🔺 距離在最上面，速率和時間在下面：",
+              "① 距離 ＝ 速率 × 時間　② 速率 ＝ 距離 ÷ 時間　③ 時間 ＝ 距離 ÷ 速率。"
+            ],
+            trapWrong: "求時間的時候，用「速率 ÷ 距離」。",
+            trapRight: "距離永遠在上面當被除數！時間 ＝ 距離 ÷ 速率。"
+          },
+          {
+            code: "7-2",
+            name: "秒速、分速、時速換算",
+            mnemonic: "🎯 口訣：時間變大（秒→分→時）跑更遠要「× 60」；時間變小要「÷ 60」！",
+            steps: [
+              "1 分鐘 ＝ 60 秒；1 小時 ＝ 60 分鐘；1 公里 ＝ 1000 公尺。",
+              "秒速變分速：1分鐘有60秒，跑比較遠 → 數字「× 60」。",
+              "時速變分速：1分鐘比1小時短，跑比較近 → 數字「÷ 60」。"
+            ],
+            trapWrong: "以為時速換分速要 × 60，結果算出1分鐘跑得比1小時還遠！",
+            trapRight: "用生活常識檢查：1分鐘一定比1小時跑得「短」，所以數字要變小（÷ 60）！"
+          },
+          {
+            code: "7-3",
+            name: "速率的應用問題",
+            mnemonic: "🎯 口訣：平均速率 ＝「總距離 ÷ 總時間」，不是兩個速率相加除以 2！",
+            steps: [
+              "【比較快慢】先換成「相同單位」（例如都換成公尺/分），數字越大越快。",
+              "【平均速率】一定要先把「來回總距離」算出來，再除以「來回總時間」。",
+              "【相向/追趕】兩人面對面走，每分鐘靠近的距離是「速率相加」。"
+            ],
+            trapWrong: "上山時速2公里、下山時速6公里，以為平均速率是 (2+6)÷2 = 4。",
+            trapRight: "一定要算「總距離 ÷ 總時間」，因為上山花的時間比下山久喔！"
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: "第8單元",
+        title: "數量關係",
+        subtitle: "植樹間隔問題、和差積商不變、搭配與規律",
+        icon: "🌳",
+        color: "purple",
+        bgGrad: "from-purple-500 to-fuchsia-500",
+        lightBg: "bg-purple-50",
+        borderCol: "border-purple-200",
+        textCol: "text-purple-700",
+        animType: "pattern",
+        nodes: [
+          {
+            code: "8-1",
+            name: "間隔問題（植樹問題）",
+            mnemonic: "🎯 口訣：伸出「手指頭」幫忙看！兩端都種「＋1」，一端「不變」，兩端不種「－1」！",
+            steps: [
+              "【步驟1】先算「間隔數」＝ 總長度 ÷ 間隔長。",
+              "【步驟2】看題目怎麼種樹：",
+              "① 兩端都種（像5根手指有4個縫）：棵數 ＝ 間隔數 ＋ 1。\n② 只種一端（或圍成圓圈）：棵數 ＝ 間隔數。\n③ 兩端都不種：棵數 ＝ 間隔數 － 1。"
+            ],
+            trapWrong: "從第 1 棵樹走到第 5 棵樹，以為走了 5 個間隔。",
+            trapRight: "用手指比比看：第1根到第5根手指，中間只有 5 － 1 ＝ 4 個間隔！"
+          },
+          {
+            code: "8-2",
+            name: "和、差、積、商不變",
+            mnemonic: "🎯 口訣：年齡「差」永遠不變；總錢數「和」不變！",
+            steps: [
+              "【差不變】媽媽今年 40 歲、小明 12 歲，相差 28 歲。10 年後兩人還是相差 28 歲！",
+              "【和不變】一共有 100 元，買書花越多，剩下的錢就越少，兩者加起來永遠是 100 元。",
+              "【積不變】長方形面積固定 24，長變大，寬就會變小（長 × 寬 ＝ 24）。"
+            ],
+            trapWrong: "以為 5 年後，媽媽比小明大的歲數會多 5 歲。",
+            trapRight: "每個人每年都一起長大 1 歲，所以「年齡差」永遠不會改變！"
+          },
+          {
+            code: "8-3",
+            name: "搭配與規律性問題",
+            mnemonic: "🎯 口訣：搭配用「乘法」；循環規律用「除法看餘數」！",
+            steps: [
+              "【搭配問題】3 件上衣配 4 件褲子 → 3 × 4 ＝ 12 種穿法。",
+              "【循環規律】紅、黃、藍、紅、黃、藍…（3個一組）：求第 20 個 → 20 ÷ 3 ＝ 6 餘 2 → 看每組第 2 個（黃色）！",
+              "【餘數是 0 時】代表剛好整除，就是一組裡面的「最後一個」！"
+            ],
+            trapWrong: "算 18 ÷ 3 ＝ 6 餘 0 時，不知道餘數 0 是哪一個。",
+            trapRight: "餘數 0 就是剛好排完一整組，所以是那一組的「最後一個」！"
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. 完整題庫：4個單元 × 每單元30題 ＝ 120題
+     * 格式：{ id, unit, node, type: 'mc'|'tf', q, options?, ans, exp, anim? }
+     * 選擇題 ans 為選項索引 0~3；是非題 ans 為 0 (⭕正確) 或 1 (❌錯誤)
+     *************************************************************************/
+    const QUESTIONS = [
+      // ==================== 第5單元：比和比值 (30題) ====================
+      { id:"u5_01", unit:5, node:"5-1 認識比與比值", type:"mc", q:"在「3：5」這個比當中，數字「3」稱為什麼？", options:["前項","後項","比值","倍數"], ans:0, exp:"在「甲：乙」中，寫在冒號前面的是【前項】，寫在後面的是【後項】。所以 3 是前項！", anim:"ratio" },
+      { id:"u5_02", unit:5, node:"5-1 認識比與比值", type:"mc", q:"「4：5」的比值是多少？", options:["5/4","4/5","9","1"], ans:1, exp:"口訣「前除後」：4：5 的比值 ＝ 4 ÷ 5 ＝ 4/5（也可以寫成 0.8）。", anim:"ratio" },
+      { id:"u5_03", unit:5, node:"5-1 認識比與比值", type:"tf", q:"是非題：「6：3」的比值是 2。", ans:0, exp:"⭕ 正確！比值 ＝ 前項 ÷ 後項 ＝ 6 ÷ 3 ＝ 2。" },
+      { id:"u5_04", unit:5, node:"5-1 認識比與比值", type:"tf", q:"是非題：「2：5」的比值和「5：2」的比值是一樣的。", ans:1, exp:"❌ 錯誤！2：5 的比值是 2÷5＝0.4；5：2 的比值是 5÷2＝2.5，兩者不同，前後順序不能隨便交換！" },
+      { id:"u5_05", unit:5, node:"5-1 認識比與比值", type:"mc", q:"班上有 12 位男生和 15 位女生，男生人數對女生人數的比是多少？", options:["15：12","12：15","12：27","15：27"], ans:1, exp:"題目問「男生對女生」，所以男生寫前面、女生寫後面，答案是 12：15。" },
+      { id:"u5_06", unit:5, node:"5-1 認識比與比值", type:"mc", q:"「3：10」的比值用小數表示是多少？", options:["0.3","3.1","0.03","3.3"], ans:0, exp:"比值 ＝ 3 ÷ 10 ＝ 0.3。" },
+      { id:"u5_07", unit:5, node:"5-1 認識比與比值", type:"mc", q:"一盒鉛筆有 8 枝紅筆和 4 枝藍筆，紅筆對全部鉛筆的比是多少？", options:["8：4","4：8","8：12","4：12"], ans:2, exp:"全部鉛筆共有 8 ＋ 4 ＝ 12 枝，所以紅筆對全部是 8：12。" },
+      { id:"u5_08", unit:5, node:"5-1 認識比與比值", type:"tf", q:"是非題：比的後項可以是 0，例如「5：0」。", ans:1, exp:"❌ 錯誤！因為比值＝前項÷後項，除法中「除數不能是 0」，所以比的後項不能是 0。" },
+      { id:"u5_09", unit:5, node:"5-1 認識比與比值", type:"mc", q:"下列哪一個比的比值等於 0.5？", options:["2：1","1：2","1：5","5：1"], ans:1, exp:"1 ÷ 2 ＝ 0.5，所以 1：2 的比值是 0.5。" },
+      { id:"u5_10", unit:5, node:"5-1 認識比與比值", type:"mc", q:"一杯果汁裡有 300 毫升柳橙汁和 100 毫升水，柳橙汁對水的比值是多少？", options:["3","1/3","4","200"], ans:0, exp:"柳橙汁：水 ＝ 300：100，比值 ＝ 300 ÷ 100 ＝ 3。", anim:"ratio" },
+
+      { id:"u5_11", unit:5, node:"5-2 相等的比與最簡單整數比", type:"mc", q:"下列哪一個比和「2：3」是相等的比？", options:["4：5","6：9","3：2","5：6"], ans:1, exp:"2：3 的前項和後項同時「× 3」，會變成 (2×3)：(3×3) ＝ 6：9！", anim:"ratio" },
+      { id:"u5_12", unit:5, node:"5-2 相等的比與最簡單整數比", type:"tf", q:"是非題：把「3：4」的前項和後項都同時加 2，變成「5：6」，這兩個比相等。", ans:1, exp:"❌ 錯誤！相等的比只能同乘或同除，不能同加！3÷4＝0.75，5÷6≈0.83，比值不一樣。" },
+      { id:"u5_13", unit:5, node:"5-2 相等的比與最簡單整數比", type:"mc", q:"「12：18」化為最簡單整數比是多少？", options:["6：9","4：6","2：3","3：2"], ans:2, exp:"12 和 18 的最大公因數是 6。兩邊同除以 6：(12÷6)：(18÷6) ＝ 2：3。" },
+      { id:"u5_14", unit:5, node:"5-2 相等的比與最簡單整數比", type:"mc", q:"「20：35」化為最簡單整數比是多少？", options:["4：7","5：7","2：3","10：15"], ans:0, exp:"20 和 35 都是 5 的倍數，兩邊同除以 5：(20÷5)：(35÷5) ＝ 4：7。" },
+      { id:"u5_15", unit:5, node:"5-2 相等的比與最簡單整數比", type:"tf", q:"是非題：「5：7」已經是最簡單整數比了。", ans:0, exp:"⭕ 正確！5 和 7 的最大公因數是 1（互質），不能再約分，所以已經是最簡單整數比。" },
+      { id:"u5_16", unit:5, node:"5-2 相等的比與最簡單整數比", type:"mc", q:"把小數比「0.4：0.6」化成最簡單整數比是多少？", options:["4：6","2：3","3：2","1：2"], ans:1, exp:"步驟1：同乘 10 變整數 → 4：6。步驟2：同除以 2 → 2：3。" },
+      { id:"u5_17", unit:5, node:"5-2 相等的比與最簡單整數比", type:"mc", q:"把「1.5：3」化成最簡單整數比是多少？", options:["1：2","2：1","3：5","15：3"], ans:0, exp:"步驟1：同乘 10 → 15：30。步驟2：同除以 15 → 1：2。" },
+      { id:"u5_18", unit:5, node:"5-2 相等的比與最簡單整數比", type:"mc", q:"把分數比「1/2 ： 1/3」化成最簡單整數比是多少？", options:["2：3","3：2","1：6","6：1"], ans:1, exp:"分母 2 和 3 的最小公倍數是 6。兩邊同乘 6：(1/2 × 6)：(1/3 × 6) ＝ 3：2。" },
+      { id:"u5_19", unit:5, node:"5-2 相等的比與最簡單整數比", type:"tf", q:"是非題：相等的比，它們的「比值」一定會完全一樣。", ans:0, exp:"⭕ 正確！只要比值相同，就是相等的比。" },
+      { id:"u5_20", unit:5, node:"5-2 相等的比與最簡單整數比", type:"mc", q:"如果「3：7 ＝ □：28」，請問 □ 裡要填多少？", options:["9","12","14","21"], ans:1, exp:"看後項：7 變成 28 是「× 4」。所以前項 3 也要「× 4」→ 3 × 4 ＝ 12！", anim:"ratio" },
+
+      { id:"u5_21", unit:5, node:"5-3 比的應用與正比", type:"mc", q:"調配奶茶時，紅茶和牛奶的比是 2：3。如果用了 10 杯紅茶，需要幾杯牛奶？", options:["12 杯","15 杯","20 杯","6 杯"], ans:1, exp:"紅茶從 2 變 10 是「× 5」，所以牛奶 3 也要「× 5」＝ 15 杯！", anim:"ratio" },
+      { id:"u5_22", unit:5, node:"5-3 比的應用與正比", type:"mc", q:"有 30 顆糖果，按 2：3 的比分給小明和小華，小明可以分到幾顆？", options:["10 顆","12 顆","15 顆","18 顆"], ans:1, exp:"步驟1：全部有 2＋3＝5 份。步驟2：1 份是 30÷5＝6 顆。步驟3：小明占 2 份 → 6×2＝12 顆。" },
+      { id:"u5_23", unit:5, node:"5-3 比的應用與正比", type:"tf", q:"是非題：買單價 15 元的原子筆，「買的枝數」和「總價錢」成正比。", ans:0, exp:"⭕ 正確！買 1 枝 15 元、2 枝 30 元、3 枝 45 元，價錢÷枝數＝15（比值固定），所以成正比！" },
+      { id:"u5_24", unit:5, node:"5-3 比的應用與正比", type:"tf", q:"是非題：姐姐今年 12 歲、妹妹今年 8 歲，姐姐和妹妹的年齡成正比。", ans:1, exp:"❌ 錯誤！今年比值是 12/8＝1.5；明年變 13/9≈1.44，比值會改變，所以不成正比（年齡是差不變）。" },
+      { id:"u5_25", unit:5, node:"5-3 比的應用與正比", type:"mc", q:"正方形的「邊長」和「周長」是否成正比？", options:["成正比（比值固定為 4）","不成正比","不一定","只有邊長是偶數才成正比"], ans:0, exp:"周長 ＝ 邊長 × 4，不管邊長多少，周長÷邊長永遠是 4，所以成正比！" },
+      { id:"u5_26", unit:5, node:"5-3 比的應用與正比", type:"mc", q:"長方形的長和寬的比是 5：2，已知長是 25 公分，請問寬是多少公分？", options:["5 公分","10 公分","15 公分","20 公分"], ans:1, exp:"長從 5 變 25 是「× 5」，所以寬 2 也要「× 5」＝ 10 公分。" },
+      { id:"u5_27", unit:5, node:"5-3 比的應用與正比", type:"tf", q:"是非題：如果甲和乙成正比，在關係圖上把點連起來，會是一條通過原點 (0,0) 的直線。", ans:0, exp:"⭕ 正確！正比關係圖的特徵就是「從 (0,0) 出發的一條斜直線」。" },
+      { id:"u5_28", unit:5, node:"5-3 比的應用與正比", type:"mc", q:"一瓶 500 毫升的果汁賣 25 元，照這樣算，1500 毫升要賣多少元？", options:["50 元","75 元","100 元","125 元"], ans:1, exp:"1500 毫升是 500 毫升的 3 倍，因為成正比，價錢也是 3 倍 → 25 × 3 ＝ 75 元。" },
+      { id:"u5_29", unit:5, node:"5-3 比的應用與正比", type:"mc", q:"甲、乙兩數的比是 4：1，兩數的和是 50，請問甲數是多少？", options:["10","20","30","40"], ans:3, exp:"共有 4＋1＝5 份，1 份 ＝ 50÷5 ＝ 10。甲占 4 份 → 10 × 4 ＝ 40。" },
+      { id:"u5_30", unit:5, node:"5-3 比的應用與正比", type:"tf", q:"是非題：用 100 元買東西，「花掉的錢」和「剩下的錢」成正比。", ans:1, exp:"❌ 錯誤！花掉越多、剩下越少，這是「和不變」，不是正比喔！" },
+
+      // ==================== 第6單元：扇形的弧長和面積 (30題，圓周率以3.14計算) ====================
+      { id:"u6_01", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"mc", q:"一個圓心角是 90° 的扇形，是幾分之幾圓？", options:["1/2 圓","1/3 圓","1/4 圓","1/6 圓"], ans:2, exp:"口訣「圓心角 ÷ 360°」：90 ÷ 360 ＝ 1/4 圓！", anim:"sector" },
+      { id:"u6_02", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"mc", q:"一個圓心角是 120° 的扇形，是幾分之幾圓？", options:["1/2 圓","1/3 圓","1/4 圓","1/6 圓"], ans:1, exp:"120 ÷ 360 ＝ 1/3 圓。", anim:"sector" },
+      { id:"u6_03", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"mc", q:"「1/6 圓」的扇形，它的圓心角是幾度？", options:["45°","60°","90°","120°"], ans:1, exp:"整個圓是 360°，所以 360° × 1/6 ＝ 60°。", anim:"sector" },
+      { id:"u6_04", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"tf", q:"是非題：圓心角是 180° 的扇形，就是一個半圓（1/2 圓）。", ans:0, exp:"⭕ 正確！180 ÷ 360 ＝ 1/2，剛好是半個圓。", anim:"sector" },
+      { id:"u6_05", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"tf", q:"是非題：扇形的兩條直直的邊，長度不一定一樣長。", ans:1, exp:"❌ 錯誤！扇形的兩條直邊都是同一個圓的「半徑」，所以長度一定一樣長！" },
+      { id:"u6_06", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"mc", q:"「1/8 圓」的扇形，它的圓心角是多少度？", options:["30°","45°","60°","72°"], ans:1, exp:"360° ÷ 8 ＝ 45°。", anim:"sector" },
+      { id:"u6_07", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"mc", q:"圓心角 270° 的扇形，是幾分之幾圓？", options:["2/3 圓","3/4 圓","5/6 圓","3/8 圓"], ans:1, exp:"270 ÷ 360 ＝ 3/4 圓（就像一個披薩吃掉 1/4，剩下 3/4！）。", anim:"sector" },
+      { id:"u6_08", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"mc", q:"鐘面上的時針從 12 走到 3，轉過的區域是一個幾分之幾圓的扇形？", options:["1/2 圓","1/3 圓","1/4 圓","1/12 圓"], ans:2, exp:"鐘面有 12 大格，從 12 到 3 走了 3 格，3/12 ＝ 1/4 圓（90°）。", anim:"sector" },
+      { id:"u6_09", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"tf", q:"是非題：在同一個圓裡，圓心角越大的扇形，它的弧長和面積也越大。", ans:0, exp:"⭕ 正確！圓心角越大，占整個圓的比例就越大，弧長和面積都會變大。", anim:"sector" },
+      { id:"u6_10", unit:6, node:"6-1 認識扇形與幾分之幾圓", type:"mc", q:"「1/5 圓」的扇形，圓心角是幾度？", options:["60°","72°","80°","90°"], ans:1, exp:"360° ÷ 5 ＝ 72°。" },
+
+      { id:"u6_11", unit:6, node:"6-2 扇形的弧長與周長", type:"tf", q:"是非題：扇形的「周長」等於扇形的「弧長」，不需要加半徑。", ans:1, exp:"❌ 錯誤！超大陷阱題！扇形周長 ＝ 弧長 ＋ 半徑 × 2，千萬別忘記兩條半徑！", anim:"sector" },
+      { id:"u6_12", unit:6, node:"6-2 扇形的弧長與周長", type:"mc", q:"一個半徑 10 公分的「半圓（1/2圓）」，它的「弧長」大約是多少公分？", options:["15.7 公分","31.4 公分","62.8 公分","51.4 公分"], ans:1, exp:"步驟1：直徑 ＝ 10×2 ＝ 20。步驟2：圓周長 ＝ 20×3.14 ＝ 62.8。步驟3：半圓弧長 ＝ 62.8 × 1/2 ＝ 31.4 公分。", anim:"sector" },
+      { id:"u6_13", unit:6, node:"6-2 扇形的弧長與周長", type:"mc", q:"承上題，半徑 10 公分的「半圓」，它的「周長」大約是多少公分？", options:["31.4 公分","41.4 公分","51.4 公分","62.8 公分"], ans:2, exp:"周長 ＝ 弧長 ＋ 半徑 × 2 ＝ 31.4 ＋ 10 ＋ 10 ＝ 51.4 公分！", anim:"sector" },
+      { id:"u6_14", unit:6, node:"6-2 扇形的弧長與周長", type:"mc", q:"一個半徑 10 公分、圓心角 90° 的扇形，它的「弧長」大約是多少公分？", options:["15.7 公分","31.4 公分","35.7 公分","78.5 公分"], ans:0, exp:"90° ＝ 1/4 圓。圓周長 ＝ 10×2×3.14 ＝ 62.8。弧長 ＝ 62.8 × 1/4 ＝ 15.7 公分。", anim:"sector" },
+      { id:"u6_15", unit:6, node:"6-2 扇形的弧長與周長", type:"mc", q:"一個半徑 10 公分、圓心角 90° 的扇形，它的「周長」大約是多少公分？", options:["15.7 公分","25.7 公分","35.7 公分","45.7 公分"], ans:2, exp:"弧長是 15.7 公分，周長要加上兩條半徑：15.7 ＋ 10 ＋ 10 ＝ 35.7 公分！", anim:"sector" },
+      { id:"u6_16", unit:6, node:"6-2 扇形的弧長與周長", type:"mc", q:"直徑 12 公分的圓，其中一個「1/3 圓」扇形的弧長大約是多少公分？", options:["12.56 公分","25.12 公分","37.68 公分","6.28 公分"], ans:0, exp:"圓周長 ＝ 直徑 × 3.14 ＝ 12 × 3.14 ＝ 37.68。弧長 ＝ 37.68 × 1/3 ＝ 12.56 公分。", anim:"sector" },
+      { id:"u6_17", unit:6, node:"6-2 扇形的弧長與周長", type:"tf", q:"是非題：半徑 6 公分的 1/6 圓扇形，弧長大約是 6.28 公分。", ans:0, exp:"⭕ 正確！直徑＝12，圓周長＝12×3.14＝37.68，弧長＝37.68 × 1/6 ＝ 6.28 公分。" },
+      { id:"u6_18", unit:6, node:"6-2 扇形的弧長與周長", type:"mc", q:"半徑 6 公分的 1/6 圓扇形，它的「周長」大約是多少公分？", options:["6.28 公分","12.28 公分","18.28 公分","24.28 公分"], ans:2, exp:"弧長 6.28 ＋ 兩條半徑 (6＋6) ＝ 18.28 公分！", anim:"sector" },
+      { id:"u6_19", unit:6, node:"6-2 扇形的弧長與周長", type:"mc", q:"一個圓的圓周長是 40 公分，裡面有一個圓心角 180° 的扇形，它的弧長是多少公分？", options:["10 公分","20 公分","30 公分","40 公分"], ans:1, exp:"180° 是 1/2 圓，所以弧長 ＝ 40 × 1/2 ＝ 20 公分。" },
+      { id:"u6_20", unit:6, node:"6-2 扇形的弧長與周長", type:"tf", q:"是非題：計算圓周長時，如果題目給「半徑」，必須先「× 2」變成直徑，再乘以 3.14。", ans:0, exp:"⭕ 正確！圓周長 ＝ 直徑 × 3.14 ＝ 半徑 × 2 × 3.14。" },
+
+      { id:"u6_21", unit:6, node:"6-3 扇形的面積與應用", type:"mc", q:"半徑 10 公分的「1/4 圓」扇形，面積大約是多少平方公分？", options:["31.4 平方公分","78.5 平方公分","157 平方公分","314 平方公分"], ans:1, exp:"步驟1：整個圓面積 ＝ 10 × 10 × 3.14 ＝ 314。步驟2：扇形面積 ＝ 314 × 1/4 ＝ 78.5 平方公分。", anim:"sector" },
+      { id:"u6_22", unit:6, node:"6-3 扇形的面積與應用", type:"mc", q:"半徑 10 公分的「半圓（180°）」，面積大約是多少平方公分？", options:["78.5 平方公分","157 平方公分","314 平方公分","62.8 平方公分"], ans:1, exp:"圓面積 ＝ 10 × 10 × 3.14 ＝ 314。半圓面積 ＝ 314 ÷ 2 ＝ 157 平方公分。", anim:"sector" },
+      { id:"u6_23", unit:6, node:"6-3 扇形的面積與應用", type:"tf", q:"是非題：算扇形面積的公式是「半徑 × 半徑 × 3.14 × (圓心角 ÷ 360°)」。", ans:0, exp:"⭕ 正確！先算整個圓的面積，再乘上幾分之幾圓就對了。", anim:"sector" },
+      { id:"u6_24", unit:6, node:"6-3 扇形的面積與應用", type:"mc", q:"直徑 8 公分的「1/4 圓」扇形，面積大約是多少平方公分？", options:["12.56 平方公分","25.12 平方公分","50.24 平方公分","6.28 平方公分"], ans:0, exp:"注意題目給「直徑 8」，先除以 2 得到「半徑 ＝ 4」！面積 ＝ 4 × 4 × 3.14 × 1/4 ＝ 12.56 平方公分。" },
+      { id:"u6_25", unit:6, node:"6-3 扇形的面積與應用", type:"mc", q:"半徑 6 公分、圓心角 120° 的扇形，面積大約是多少平方公分？", options:["18.84 平方公分","37.68 平方公分","75.36 平方公分","113.04 平方公分"], ans:1, exp:"120° ＝ 1/3 圓。面積 ＝ 6 × 6 × 3.14 × 1/3 ＝ 12 × 3.14 ＝ 37.68 平方公分。", anim:"sector" },
+      { id:"u6_26", unit:6, node:"6-3 扇形的面積與應用", type:"mc", q:"把 4 個半徑 5 公分的「1/4 圓」扇形拼在一起，總面積大約是多少平方公分？", options:["19.625 平方公分","39.25 平方公分","78.5 平方公分","31.4 平方公分"], ans:2, exp:"4 個 1/4 圓剛好拼成「1 個完整的圓」！所以面積 ＝ 5 × 5 × 3.14 ＝ 78.5 平方公分。" },
+      { id:"u6_27", unit:6, node:"6-3 扇形的面積與應用", type:"tf", q:"是非題：一個圓的面積是 120 平方公分，裡面圓心角 60° 的扇形面積是 20 平方公分。", ans:0, exp:"⭕ 正確！60° ＝ 1/6 圓，120 × 1/6 ＝ 20 平方公分。" },
+      { id:"u6_28", unit:6, node:"6-3 扇形的面積與應用", type:"mc", q:"一個大圓半徑 10 公分，裡面挖掉一個半徑 6 公分的小圓（甜甜圈形狀），剩下的面積大約是多少？", options:["113.04 平方公分","200.96 平方公分","314 平方公分","50.24 平方公分"], ans:1, exp:"大圓面積 ＝ 10×10×3.14 ＝ 314；小圓面積 ＝ 6×6×3.14 ＝ 113.04。剩下 ＝ 314 － 113.04 ＝ 200.96 平方公分。" },
+      { id:"u6_29", unit:6, node:"6-3 扇形的面積與應用", type:"mc", q:"半徑 10 公分、圓心角 270° 的扇形，面積大約是多少平方公分？", options:["78.5 平方公分","157 平方公分","235.5 平方公分","314 平方公分"], ans:2, exp:"270° ＝ 3/4 圓。圓面積 ＝ 314，314 × 3/4 ＝ 235.5 平方公分。", anim:"sector" },
+      { id:"u6_30", unit:6, node:"6-3 扇形的面積與應用", type:"tf", q:"是非題：半徑變成原來的 2 倍，扇形（圓心角不變）的面積也會變成原來的 2 倍。", ans:1, exp:"❌ 錯誤！面積是「半徑 × 半徑」，半徑變 2 倍，面積會變成 2 × 2 ＝ 4 倍喔！" },
+
+      // ==================== 第7單元：速率 (30題) ====================
+      { id:"u7_01", unit:7, node:"7-1 距離、時間與速率公式", type:"mc", q:"汽車以時速 60 公里行駛 3 小時，一共走了多少公里？", options:["20 公里","63 公里","180 公里","120 公里"], ans:2, exp:"口訣「距離 ＝ 速率 × 時間」：60 × 3 ＝ 180 公里。", anim:"speed" },
+      { id:"u7_02", unit:7, node:"7-1 距離、時間與速率公式", type:"mc", q:"小明跑 100 公尺花了 20 秒，他的秒速是多少公尺？", options:["5 公尺/秒","2000 公尺/秒","80 公尺/秒","120 公尺/秒"], ans:0, exp:"口訣「速率 ＝ 距離 ÷ 時間」：100 ÷ 20 ＝ 5 公尺/秒。", anim:"speed" },
+      { id:"u7_03", unit:7, node:"7-1 距離、時間與速率公式", type:"mc", q:"小華騎腳踏車的分速是 200 公尺，騎完 1000 公尺需要幾分鐘？", options:["2 分鐘","5 分鐘","10 分鐘","20 分鐘"], ans:1, exp:"口訣「時間 ＝ 距離 ÷ 速率」：1000 ÷ 200 ＝ 5 分鐘。", anim:"speed" },
+      { id:"u7_04", unit:7, node:"7-1 距離、時間與速率公式", type:"tf", q:"是非題：跑相同的距離，花的時間越「短」，代表跑得越「快」。", ans:0, exp:"⭕ 正確！就像 100 公尺賽跑，花越少秒數的人跑越快！" },
+      { id:"u7_05", unit:7, node:"7-1 距離、時間與速率公式", type:"tf", q:"是非題：用相同的時間跑步，跑的距離越「短」，代表速率越「快」。", ans:1, exp:"❌ 錯誤！同樣跑 1 分鐘，跑得越「遠」才越快喔！" },
+      { id:"u7_06", unit:7, node:"7-1 距離、時間與速率公式", type:"mc", q:"高鐵的時速是 300 公里，行駛 2.5 小時可以走多遠？", options:["600 公里","750 公里","120 公里","900 公里"], ans:1, exp:"距離 ＝ 速率 × 時間 ＝ 300 × 2.5 ＝ 750 公里。", anim:"speed" },
+      { id:"u7_07", unit:7, node:"7-1 距離、時間與速率公式", type:"mc", q:"甲車 2 小時走 100 公里，乙車 3 小時走 180 公里，哪一輛車比較快？", options:["甲車比較快","乙車比較快","一樣快","無法比較"], ans:1, exp:"算時速比較：甲車 ＝ 100÷2 ＝ 50 公里/時；乙車 ＝ 180÷3 ＝ 60 公里/時。60 ＞ 50，所以乙車較快！" },
+      { id:"u7_08", unit:7, node:"7-1 距離、時間與速率公式", type:"tf", q:"是非題：在「距速時」魔法三角形裡，要求「距離」要用「速率 × 時間」。", ans:0, exp:"⭕ 正確！距離在最上面，把距離遮住，下面就是速率 × 時間。", anim:"speed" },
+      { id:"u7_09", unit:7, node:"7-1 距離、時間與速率公式", type:"mc", q:"聲音在空氣中傳播的秒速約 340 公尺，3 秒鐘可以傳多遠？", options:["1020 公尺","680 公尺","343 公尺","113 公尺"], ans:0, exp:"距離 ＝ 340 × 3 ＝ 1020 公尺。", anim:"speed" },
+      { id:"u7_10", unit:7, node:"7-1 距離、時間與速率公式", type:"mc", q:"小狗每分鐘跑 150 公尺，跑 600 公尺要花幾分鐘？", options:["3 分鐘","4 分鐘","5 分鐘","6 分鐘"], ans:1, exp:"時間 ＝ 距離 ÷ 速率 ＝ 600 ÷ 150 ＝ 4 分鐘。", anim:"speed" },
+
+      { id:"u7_11", unit:7, node:"7-2 秒速、分速、時速換算", type:"mc", q:"秒速 10 公尺，換算成分速是多少公尺？", options:["60 公尺/分","100 公尺/分","600 公尺/分","6000 公尺/分"], ans:2, exp:"1 分鐘有 60 秒，跑比較遠要「× 60」：10 × 60 ＝ 600 公尺/分。", anim:"speed" },
+      { id:"u7_12", unit:7, node:"7-2 秒速、分速、時速換算", type:"mc", q:"分速 300 公尺，換算成秒速是多少公尺？", options:["5 公尺/秒","50 公尺/秒","1800 公尺/秒","18000 公尺/秒"], ans:0, exp:"1 秒比 1 分鐘短，跑比較近要「÷ 60」：300 ÷ 60 ＝ 5 公尺/秒。", anim:"speed" },
+      { id:"u7_13", unit:7, node:"7-2 秒速、分速、時速換算", type:"mc", q:"時速 60 公里，換算成分速是多少公里？", options:["1 公里/分","10 公里/分","3600 公里/分","6 公里/分"], ans:0, exp:"1 小時 ＝ 60 分鐘，時速換分速要「÷ 60」：60 ÷ 60 ＝ 1 公里/分。", anim:"speed" },
+      { id:"u7_14", unit:7, node:"7-2 秒速、分速、時速換算", type:"tf", q:"是非題：分速 1 公里，就是時速 60 公里。", ans:0, exp:"⭕ 正確！1 小時有 60 分鐘，1 × 60 ＝ 60 公里/時。", anim:"speed" },
+      { id:"u7_15", unit:7, node:"7-2 秒速、分速、時速換算", type:"mc", q:"時速 36 公里，換算成分速是多少「公尺」？", options:["60 公尺/分","360 公尺/分","600 公尺/分","3600 公尺/分"], ans:2, exp:"步驟1：36 公里 ＝ 36000 公尺。步驟2：除以 60 分鐘 → 36000 ÷ 60 ＝ 600 公尺/分。", anim:"speed" },
+      { id:"u7_16", unit:7, node:"7-2 秒速、分速、時速換算", type:"mc", q:"分速 600 公尺，換算成秒速是多少公尺？", options:["6 公尺/秒","10 公尺/秒","60 公尺/秒","100 公尺/秒"], ans:1, exp:"600 ÷ 60 ＝ 10 公尺/秒。", anim:"speed" },
+      { id:"u7_17", unit:7, node:"7-2 秒速、分速、時速換算", type:"tf", q:"是非題：把「時速」換算成「分速」，要把數字「× 60」。", ans:1, exp:"❌ 錯誤！1 分鐘比 1 小時短，跑的距離一定變短，所以要「÷ 60」才對！", anim:"speed" },
+      { id:"u7_18", unit:7, node:"7-2 秒速、分速、時速換算", type:"mc", q:"秒速 20 公尺，換算成分速是多少公里？", options:["1.2 公里/分","12 公里/分","120 公里/分","0.12 公里/分"], ans:0, exp:"步驟1：20 × 60 ＝ 1200 公尺/分。步驟2：1200 公尺 ＝ 1.2 公里/分。" },
+      { id:"u7_19", unit:7, node:"7-2 秒速、分速、時速換算", type:"mc", q:"時速 72 公里和秒速 20 公尺，哪一個比較快？", options:["時速 72 公里較快","秒速 20 公尺較快","一樣快","無法比較"], ans:2, exp:"把時速 72 公里換成秒速：72000 公尺 ÷ 60 ＝ 1200 公尺/分，再 ÷ 60 ＝ 20 公尺/秒！兩者一樣快！" },
+      { id:"u7_20", unit:7, node:"7-2 秒速、分速、時速換算", type:"tf", q:"是非題：1.5 小時等於 90 分鐘。", ans:0, exp:"⭕ 正確！1 小時 60 分鐘，0.5 小時 30 分鐘，合起來 60 ＋ 30 ＝ 90 分鐘。" },
+
+      { id:"u7_21", unit:7, node:"7-3 速率的應用問題", type:"mc", q:"小明去爬山，山路長 6 公里。上山花 3 小時，下山花 1 小時。他來回的平均時速是多少公里？", options:["3 公里/時","4 公里/時","2 公里/時","6 公里/時"], ans:0, exp:"口訣「總距離 ÷ 總時間」！來回總距離 ＝ 6 ＋ 6 ＝ 12 公里；總時間 ＝ 3 ＋ 1 ＝ 4 小時。平均速率 ＝ 12 ÷ 4 ＝ 3 公里/時！", anim:"speed" },
+      { id:"u7_22", unit:7, node:"7-3 速率的應用問題", type:"tf", q:"是非題：去程時速 4 公里、回程時速 6 公里，來回平均時速就是 (4＋6)÷2 ＝ 5 公里。", ans:1, exp:"❌ 錯誤！平均速率不能直接相加除以 2，一定要用「總距離 ÷ 總時間」來算！" },
+      { id:"u7_23", unit:7, node:"7-3 速率的應用問題", type:"mc", q:"甲、乙兩人相距 600 公尺，同時面對面走路。甲分速 60 公尺、乙分速 40 公尺，幾分鐘後會相遇？", options:["4 分鐘","5 分鐘","6 分鐘","10 分鐘"], ans:2, exp:"面對面走，每分鐘一起縮短 60 ＋ 40 ＝ 100 公尺。600 ÷ 100 ＝ 6 分鐘後相遇！", anim:"speed" },
+      { id:"u7_24", unit:7, node:"7-3 速率的應用問題", type:"mc", q:"爸爸開車從家裡到奶奶家，距離 120 公里。上午 8:00 出發，10:00 到達，平均時速是多少？", options:["40 公里/時","50 公里/時","60 公里/時","80 公里/時"], ans:2, exp:"時間 ＝ 10 － 8 ＝ 2 小時。速率 ＝ 120 ÷ 2 ＝ 60 公里/時。" },
+      { id:"u7_25", unit:7, node:"7-3 速率的應用問題", type:"mc", q:"小美走路的分速是 70 公尺，她從家裡走到學校花了 12 分鐘，家裡到學校有多遠？", options:["740 公尺","840 公尺","940 公尺","700 公尺"], ans:1, exp:"距離 ＝ 70 × 12 ＝ 840 公尺。" },
+      { id:"u7_26", unit:7, node:"7-3 速率的應用問題", type:"mc", q:"一輛車以時速 80 公里開了 30 分鐘，請問開了多少公里？", options:["2400 公里","40 公里","80 公里","160 公里"], ans:1, exp:"注意單位！30 分鐘 ＝ 0.5 小時（半小時）。距離 ＝ 80 × 0.5 ＝ 40 公里！" },
+      { id:"u7_27", unit:7, node:"7-3 速率的應用問題", type:"tf", q:"是非題：哥哥分速 100 公尺，弟弟分速 80 公尺，兩人同方向起跑，1 分鐘後兩人會相距 20 公尺。", ans:0, exp:"⭕ 正確！同方向跑，每分鐘拉開的距離是速率相減：100 － 80 ＝ 20 公尺。" },
+      { id:"u7_28", unit:7, node:"7-3 速率的應用問題", type:"mc", q:"從 A 地到 B 地長 200 公里，卡車前 2 小時開了 120 公里，後 2 小時開了 80 公里，全程平均時速是多少？", options:["40 公里/時","50 公里/時","60 公里/時","100 公里/時"], ans:1, exp:"總距離 ＝ 200 公里，總時間 ＝ 2 ＋ 2 ＝ 4 小時。平均時速 ＝ 200 ÷ 4 ＝ 50 公里/時。" },
+      { id:"u7_29", unit:7, node:"7-3 速率的應用問題", type:"mc", q:"哥哥在弟弟後面 100 公尺追趕弟弟。哥哥分速 90 公尺，弟弟分速 70 公尺，幾分鐘後哥哥會追上弟弟？", options:["3 分鐘","4 分鐘","5 分鐘","10 分鐘"], ans:2, exp:"每分鐘哥哥可以追近 90 － 70 ＝ 20 公尺。追上 100 公尺需要 100 ÷ 20 ＝ 5 分鐘！" },
+      { id:"u7_30", unit:7, node:"7-3 速率的應用問題", type:"tf", q:"是非題：跑 400 公尺操場，分速 200 公尺需要 2 分鐘。", ans:0, exp:"⭕ 正確！時間 ＝ 400 ÷ 200 ＝ 2 分鐘。" },
+
+      // ==================== 第8單元：數量關係 (30題) ====================
+      { id:"u8_01", unit:8, node:"8-1 間隔問題（植樹問題）", type:"mc", q:"在一條長 100 公尺的道路一旁種樹，每隔 10 公尺種 1 棵，「兩端都種」，一共要種幾棵樹？", options:["9 棵","10 棵","11 棵","12 棵"], ans:2, exp:"步驟1：間隔數 ＝ 100 ÷ 10 ＝ 10 個。步驟2：兩端都種要「＋ 1」→ 10 ＋ 1 ＝ 11 棵！", anim:"pattern" },
+      { id:"u8_02", unit:8, node:"8-1 間隔問題（植樹問題）", type:"mc", q:"在一條長 100 公尺的道路一旁種樹，每隔 10 公尺種 1 棵，「兩端都不種」，一共要種幾棵樹？", options:["9 棵","10 棵","11 棵","8 棵"], ans:0, exp:"間隔數 ＝ 100 ÷ 10 ＝ 10 個。兩端都不種要「－ 1」→ 10 － 1 ＝ 9 棵！", anim:"pattern" },
+      { id:"u8_03", unit:8, node:"8-1 間隔問題（植樹問題）", type:"mc", q:"在一條長 100 公尺的道路一旁種樹，每隔 10 公尺種 1 棵，「只種一端」，一共要種幾棵樹？", options:["9 棵","10 棵","11 棵","12 棵"], ans:1, exp:"只種一端，棵數剛好等於間隔數！100 ÷ 10 ＝ 10 棵。", anim:"pattern" },
+      { id:"u8_04", unit:8, node:"8-1 間隔問題（植樹問題）", type:"tf", q:"是非題：沿著「圓形」池塘周圍種樹，種樹的棵數會剛好等於間隔數。", ans:0, exp:"⭕ 正確！圓形頭尾相連，就像只種一端一樣，棵數 ＝ 間隔數！", anim:"pattern" },
+      { id:"u8_05", unit:8, node:"8-1 間隔問題（植樹問題）", type:"mc", q:"路邊有一排路燈，相鄰兩盞路燈距離 20 公尺。從第 1 盞走到第 6 盞，一共走了多少公尺？", options:["100 公尺","120 公尺","140 公尺","80 公尺"], ans:0, exp:"用手指頭數數看：第 1 盞到第 6 盞之間有 6 － 1 ＝ 5 個間隔！20 × 5 ＝ 100 公尺。", anim:"pattern" },
+      { id:"u8_06", unit:8, node:"8-1 間隔問題（植樹問題）", type:"mc", q:"把一根長木頭鋸成 5 段，一共要鋸幾次？", options:["3 次","4 次","5 次","6 次"], ans:1, exp:"鋸 1 次變 2 段，鋸 4 次就會變成 5 段！（次數 ＝ 段數 － 1）。" },
+      { id:"u8_07", unit:8, node:"8-1 間隔問題（植樹問題）", type:"mc", q:"圓形花圃的周長是 60 公尺，每隔 5 公尺放 1 盆花，一共要放幾盆花？", options:["11 盆","12 盆","13 盆","10 盆"], ans:1, exp:"圓形封閉圖形：花盆數 ＝ 間隔數 ＝ 60 ÷ 5 ＝ 12 盆。" },
+      { id:"u8_08", unit:8, node:"8-1 間隔問題（植樹問題）", type:"tf", q:"是非題：從 1 樓爬樓梯到 4 樓，一共爬了 4 層樓梯的間隔。", ans:1, exp:"❌ 錯誤！1樓到2樓(1)、2樓到3樓(2)、3樓到4樓(3)，只有 4 － 1 ＝ 3 個間隔！" },
+      { id:"u8_09", unit:8, node:"8-1 間隔問題（植樹問題）", type:"mc", q:"在長 40 公尺的走廊「兩旁」都要擺花盆，每隔 8 公尺擺 1 盆，兩端都擺，總共需要幾盆？", options:["6 盆","10 盆","12 盆","8 盆"], ans:2, exp:"單邊間隔 ＝ 40÷8 ＝ 5，兩端都擺要 5＋1 ＝ 6 盆。注意題目說「兩旁」都要擺，所以 6 × 2 ＝ 12 盆！" },
+      { id:"u8_10", unit:8, node:"8-1 間隔問題（植樹問題）", type:"mc", q:"慶典在 50 公尺的街道一旁插旗子，頭尾都插，共插了 11 支旗子，每兩支旗子間隔幾公尺？", options:["4 公尺","5 公尺","6 公尺","10 公尺"], ans:1, exp:"頭尾都插有 11 支，代表間隔數 ＝ 11 － 1 ＝ 10 個。間隔長 ＝ 50 ÷ 10 ＝ 5 公尺。" },
+
+      { id:"u8_11", unit:8, node:"8-2 和、差、積、商不變", type:"mc", q:"爸爸今年 42 歲，小美今年 12 歲。請問 10 年後，爸爸比小美大幾歲？", options:["20 歲","30 歲","40 歲","32 歲"], ans:1, exp:"口訣「年齡差永遠不變」！今年相差 42 － 12 ＝ 30 歲，10 年後還是大 30 歲！" },
+      { id:"u8_12", unit:8, node:"8-2 和、差、積、商不變", type:"tf", q:"是非題：哥哥比弟弟大 4 歲，不管過了幾年，兩人的年齡差永遠都是 4 歲。", ans:0, exp:"⭕ 正確！這就是「差不變」的數量關係。" },
+      { id:"u8_13", unit:8, node:"8-2 和、差、積、商不變", type:"mc", q:"小明有 100 元，買了 35 元的飲料後，剩下多少元？這屬於哪一種數量關係？", options:["和不變（花掉＋剩下＝100）","差不變","積不變","商不變"], ans:0, exp:"花掉的錢 ＋ 剩下的錢 ＝ 100 元（總數固定），所以是「和不變」！剩下 65 元。" },
+      { id:"u8_14", unit:8, node:"8-2 和、差、積、商不變", type:"mc", q:"一個長方形的面積固定是 36 平方公分，如果長是 9 公分，寬是多少公分？", options:["3 公分","4 公分","6 公分","9 公分"], ans:1, exp:"面積 ＝ 長 × 寬 ＝ 36（積不變）。寬 ＝ 36 ÷ 9 ＝ 4 公分。" },
+      { id:"u8_15", unit:8, node:"8-2 和、差、積、商不變", type:"tf", q:"是非題：一包餅乾有 24 片，吃掉越多片，剩下的片數就越少，但「吃掉＋剩下」永遠是 24 片。", ans:0, exp:"⭕ 正確！這就是「和不變」。" },
+      { id:"u8_16", unit:8, node:"8-2 和、差、積、商不變", type:"mc", q:"媽媽今年 38 歲、哥哥今年 13 歲，當哥哥 20 歲時，媽媽是幾歲？", options:["43 歲","45 歲","48 歲","50 歲"], ans:1, exp:"兩人相差 38 － 13 ＝ 25 歲。哥哥 20 歲時，媽媽 ＝ 20 ＋ 25 ＝ 45 歲！" },
+      { id:"u8_17", unit:8, node:"8-2 和、差、積、商不變", type:"mc", q:"36 顆糖果平分給小朋友，人數越「多」，每個人分到的糖果會越「少」，這是什麼關係？", options:["和不變","差不變","積不變（人數×每人顆數＝36）","沒有關係"], ans:2, exp:"人數 × 每人分到的顆數 ＝ 36，乘積固定，所以是「積不變」。" },
+      { id:"u8_18", unit:8, node:"8-2 和、差、積、商不變", type:"tf", q:"是非題：長方形的周長固定是 20 公分，那麼「長 ＋ 寬」的和會固定是 10 公分。", ans:0, exp:"⭕ 正確！周長 ＝ (長＋寬) × 2 ＝ 20，所以 長 ＋ 寬 ＝ 10 公分（和不變）。" },
+      { id:"u8_19", unit:8, node:"8-2 和、差、積、商不變", type:"mc", q:"甲數 ＋ 乙數 ＝ 50。如果甲數增加 8，為了讓總和不變，乙數應該怎麼變化？", options:["增加 8","減少 8","不變","乘以 8"], ans:1, exp:"和不變時，一個數增加 8，另一個數就要減少 8，加起來才會還是 50！" },
+      { id:"u8_20", unit:8, node:"8-2 和、差、積、商不變", type:"mc", q:"大數 － 小數 ＝ 15。如果大數增加 5，為了讓差不變，小數也要怎麼變化？", options:["增加 5","減少 5","不變","除以 5"], ans:0, exp:"差不變（像年齡一樣），兩個數要「同時增加 5」，差才會維持 15！" },
+
+      { id:"u8_21", unit:8, node:"8-3 搭配與規律性問題", type:"mc", q:"衣櫃裡有 3 件不同的上衣和 4 件不同的褲子，每次選 1 件上衣和 1 件褲子，共有幾種搭配法？", options:["7 種","12 種","10 種","6 種"], ans:1, exp:"口訣「搭配用乘法」：3 × 4 ＝ 12 種！" },
+      { id:"u8_22", unit:8, node:"8-3 搭配與規律性問題", type:"mc", q:"早餐店有 2 種飲料和 5 種三明治，選 1 杯飲料配 1 份三明治，有幾種點法？", options:["7 種","10 種","8 種","12 種"], ans:1, exp:"2 × 5 ＝ 10 種點法。" },
+      { id:"u8_23", unit:8, node:"8-3 搭配與規律性問題", type:"mc", q:"彩旗按照「紅、黃、藍、紅、黃、藍…」的順序排列，請問第 17 面是什麼顏色？", options:["紅色","黃色","藍色","綠色"], ans:1, exp:"口訣「除法看餘數」！3 面一組，17 ÷ 3 ＝ 5 餘 2。餘數 2 就是每組第 2 個 → 黃色！" },
+      { id:"u8_24", unit:8, node:"8-3 搭配與規律性問題", type:"mc", q:"彩旗按照「紅、黃、藍、紅、黃、藍…」排列，請問第 18 面是什麼顏色？", options:["紅色","黃色","藍色","無法判斷"], ans:2, exp:"18 ÷ 3 ＝ 6 餘 0！口訣：餘數是 0 就是一組裡面的「最後一個」→ 藍色！" },
+      { id:"u8_25", unit:8, node:"8-3 搭配與規律性問題", type:"tf", q:"是非題：有 2 頂帽子、3 件上衣、2 條褲子，全部各選 1 件搭配，共有 2＋3＋2＝7 種方法。", ans:1, exp:"❌ 錯誤！搭配要用「乘法」，不是加法！應該是 2 × 3 × 2 ＝ 12 種。" },
+      { id:"u8_26", unit:8, node:"8-3 搭配與規律性問題", type:"mc", q:"觀察數列規律：2、5、8、11、□、17，請問 □ 裡應該填多少？", options:["13","14","15","16"], ans:1, exp:"每個數字都比前一個「＋ 3」，所以 11 ＋ 3 ＝ 14！" },
+      { id:"u8_27", unit:8, node:"8-3 搭配與規律性問題", type:"mc", q:"用棉花棒排相連的正方形：排 1 個要 4 根、排 2 個要 7 根、排 3 個要 10 根。排 5 個需要幾根？", options:["13 根","16 根","19 根","20 根"], ans:1, exp:"每多排 1 個正方形就多 3 根！公式：1 ＋ 3 × 個數。排 5 個 ＝ 1 ＋ 3 × 5 ＝ 16 根！" },
+      { id:"u8_28", unit:8, node:"8-3 搭配與規律性問題", type:"mc", q:"圓桌坐人：1 張桌子坐 4 人，2 張併起來坐 6 人，3 張併起來坐 8 人。請問 6 張併起來可坐幾人？", options:["12 人","14 人","16 人","24 人"], ans:1, exp:"每多併 1 張桌子就多坐 2 人！公式：2 ＋ 2 × 桌數。6 張 ＝ 2 ＋ 2 × 6 ＝ 14 人。" },
+      { id:"u8_29", unit:8, node:"8-3 搭配與規律性問題", type:"tf", q:"是非題：數字「1、2、3、4、1、2、3、4…」重複排列，第 21 個數字是 1。", ans:0, exp:"⭕ 正確！4 個一組，21 ÷ 4 ＝ 5 餘 1，餘數 1 就是每組第 1 個數字「1」。" },
+      { id:"u8_30", unit:8, node:"8-3 搭配與規律性問題", type:"mc", q:"從家裡到公園有 3 條路，從公園到圖書館有 2 條路，從家裡經過公園到圖書館共有幾種走法？", options:["5 種","6 種","8 種","9 種"], ans:1, exp:"搭配路線用乘法：3 × 2 ＝ 6 種走法！" }
+    ];
+
+    /*************************************************************************
+     * 3. 應用程式狀態與 LocalStorage 持久化管理
+     *************************************************************************/
+    const STORAGE_KEY = "nani_math_g6_u5_8_v1";
+    let appData = {
+      studentName: "小小數學家",
+      records: [],      // { id, dateStr, timestamp, unitId, mode, score, correct, total, nodeResults }
+      wrongPool: { 5: [], 6: [], 7: [], 8: [] },
+      settings: { fontSize: "normal", eyeCare: true }
+    };
+
+    let currentTab = "home";
+    let selectedNoteUnit = 5;
+    let selectedAnimUnit = 6; // Default to geometry sector animation
+    let selectedStatsUnit = "all";
+
+    // Quiz active session state
+    let quizState = null;
+
+    // Speed animation timer state
+    let speedAnimReq = null;
+    let speedAnimRunning = false;
+    let speedAnimElapsed = 0;
+
+    // Confirm modal callback
+    let confirmCallback = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData = {
+            ...appData,
+            ...parsed,
+            wrongPool: { 5: [], 6: [], 7: [], 8: [], ...(parsed.wrongPool || {}) },
+            settings: { fontSize: "normal", eyeCare: true, ...(parsed.settings || {}) }
+          };
+        }
+      } catch (e) {
+        console.error("讀取紀錄失敗", e);
+      }
+      applySettings();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        console.error("儲存紀錄失敗", e);
+      }
+    }
+
+    function applySettings() {
+      document.body.classList.toggle("eye-care", !!appData.settings.eyeCare);
+      document.getElementById("eyecare-label").textContent = appData.settings.eyeCare ? "護眼柔光" : "清爽白底";
+
+      document.body.classList.remove("font-normal", "font-large", "font-xlarge");
+      document.body.classList.add("font-" + appData.settings.fontSize);
+      const labels = { normal: "字體:標準", large: "字體:放大", xlarge: "字體:特大" };
+      document.getElementById("font-label").textContent = labels[appData.settings.fontSize] || "字體:標準";
+    }
+
+    function cycleFontSize() {
+      const order = ["normal", "large", "xlarge"];
+      const next = order[(order.indexOf(appData.settings.fontSize) + 1) % order.length];
+      appData.settings.fontSize = next;
+      saveData();
+      applySettings();
+      showToast("已切換為 " + document.getElementById("font-label").textContent);
+    }
+
+    function toggleEyeCare() {
+      appData.settings.eyeCare = !appData.settings.eyeCare;
+      saveData();
+      applySettings();
+      showToast(appData.settings.eyeCare ? "已開啟護眼柔光模式 🌙" : "已切換為清爽白底 ☀️");
+    }
+
+    /*************************************************************************
+     * 4. 語音朗讀小幫手（專為閱讀困難/學障學生設計）
+     *************************************************************************/
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) {
+          showToast("此瀏覽器不支援語音朗讀功能");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        // Clean symbols for natural Chinese reading
+        const clean = String(text)
+          .replace(/：/g, " 比 ")
+          .replace(/÷/g, " 除以 ")
+          .replace(/×/g, " 乘以 ")
+          .replace(/＋/g, " 加 ")
+          .replace(/－/g, " 減 ")
+          .replace(/＝/g, " 等於 ")
+          .replace(/°/g, "度")
+          .replace(/[⭕❌🎯🔺💡📖🎬✏️📈]/g, "");
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = "zh-TW";
+        utter.rate = 0.9; // Slightly slower for clarity
+        window.speechSynthesis.speak(utter);
+        showToast("🔊 正在朗讀中...");
+      } catch (e) {
+        showToast("無法啟動語音朗讀");
+      }
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    /*************************************************************************
+     * 5. Toast 與自訂對話框
+     *************************************************************************/
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "pointer-events-none");
+      el.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0", "pointer-events-none");
+      }, 2400);
+    }
+
+    function openConfirmModal(title, msg, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-msg").textContent = msg;
+      confirmCallback = onConfirm;
+      const m = document.getElementById("confirm-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeConfirmModal(accepted) {
+      const m = document.getElementById("confirm-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      if (accepted && typeof confirmCallback === "function") confirmCallback();
+      confirmCallback = null;
+    }
+
+    /*************************************************************************
+     * 6. 頁面切換路由
+     *************************************************************************/
+    function switchTab(tab) {
+      stopSpeech();
+      stopSpeedAnim();
+      currentTab = tab;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? "nav-tab flex-1 min-w-[84px] py-2.5 px-3 rounded-xl font-black text-sm sm:text-base transition flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-md"
+          : "nav-tab flex-1 min-w-[84px] py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700";
+      });
+
+      const main = document.getElementById("app-main");
+      if (tab === "home") renderHome(main);
+      else if (tab === "notes") renderNotes(main);
+      else if (tab === "anim") renderAnimStudio(main);
+      else if (tab === "quiz") renderQuizTab(main);
+      else if (tab === "stats") renderStats(main);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /*************************************************************************
+     * 7. 視圖一：學習首頁 (總覽)
+     *************************************************************************/
+    function renderHome(container) {
+      const totalPractices = appData.records.length;
+      const avgScore = totalPractices
+        ? Math.round(appData.records.reduce((s, r) => s + r.score, 0) / totalPractices)
+        : 0;
+      const totalWrong = Object.values(appData.wrongPool).reduce((s, arr) => s + arr.length, 0);
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade">
+          <!-- 歡迎橫幅與學生名字 -->
+          <section class="rounded-3xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 text-white p-5 sm:p-7 shadow-lg">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs sm:text-sm font-bold">
+                  <span>✨ 108課綱 南一版 六年級上學期</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black">
+                  哈囉，<span id="home-student-name" class="underline decoration-amber-300 decoration-4 cursor-pointer" onclick="editStudentName()" title="點我修改名字">${escapeHtml(appData.studentName)}</span>！
+                </h2>
+                <p class="text-blue-100 text-sm sm:text-base">
+                  一步一步來，看動畫懂原理、聽語音念題目，你一定可以變成數學高手！
+                </p>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="bg-white/15 backdrop-blur rounded-2xl p-3">
+                  <div class="text-2xl sm:text-3xl font-black">${totalPractices}</div>
+                  <div class="text-xs text-blue-100">練習次數</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur rounded-2xl p-3">
+                  <div class="text-2xl sm:text-3xl font-black">${avgScore}<span class="text-sm">分</span></div>
+                  <div class="text-xs text-blue-100">平均成績</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur rounded-2xl p-3">
+                  <div class="text-2xl sm:text-3xl font-black">${totalWrong}</div>
+                  <div class="text-xs text-blue-100">待複習錯題</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/20 flex flex-wrap items-center gap-2">
+              <button onclick="editStudentName()" class="px-3.5 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-sm font-bold transition">✏️ 修改學生姓名</button>
+              <button onclick="speakText('哈囉，歡迎來到南一版六年級上學期數學複習網！請選擇下面的單元開始複習吧！')" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-sm font-black transition">🔊 語音導覽</button>
+            </div>
+          </section>
+
+          <!-- 四個單元卡片 -->
+          <section>
+            <h3 class="text-xl font-black mb-3 flex items-center gap-2">📚 選擇複習單元（共 4 單元・120 題）</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${UNITS.map(u => {
+                const uRecs = appData.records.filter(r => r.unitId === u.id);
+                const best = uRecs.length ? Math.max(...uRecs.map(r => r.score)) : null;
+                const wrongCnt = (appData.wrongPool[u.id] || []).length;
+                return `
+                  <div class="card-surface rounded-3xl border-2 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${u.bgGrad} text-white flex items-center justify-center text-3xl shadow">
+                            ${u.icon}
+                          </div>
+                          <div>
+                            <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${u.lightBg} ${u.textCol}">${u.shortTitle}</span>
+                            <h4 class="text-xl font-black mt-0.5">${u.title}</h4>
+                          </div>
+                        </div>
+                        <div class="text-right">
+                          <div class="text-xs text-slate-500 font-bold">最高分</div>
+                          <div class="text-xl font-black ${best !== null ? 'text-emerald-600' : 'text-slate-300'}">${best !== null ? best + '分' : '--'}</div>
+                        </div>
+                      </div>
+                      <p class="text-sm text-slate-600 mt-3">${u.subtitle}</p>
+                      <div class="flex flex-wrap gap-1.5 mt-2.5">
+                        ${u.nodes.map(n => `<span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold">${n.code} ${n.name}</span>`).join("")}
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+                      <button onclick="goNotes(${u.id})" class="py-2.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm transition">
+                        📖 重點
+                      </button>
+                      <button onclick="goAnim(${u.id})" class="py-2.5 px-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold text-sm transition">
+                        🎬 動畫
+                      </button>
+                      <button onclick="startQuizSetup(${u.id})" class="py-2.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shadow-sm">
+                        ✏️ 練習${wrongCnt ? '('+wrongCnt+'錯)' : ''}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function editStudentName() {
+      const container = document.getElementById("app-main");
+      // Use a clean inline prompt via custom modal or simple overlay
+      const modal = document.createElement("div");
+      modal.className = "fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4";
+      modal.innerHTML = `
+        <div class="card-surface rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 space-y-4 animate-fade">
+          <h3 class="text-lg font-black text-indigo-700">✏️ 輸入學生姓名</h3>
+          <input id="new-name-input" type="text" value="${escapeHtml(appData.studentName)}" maxlength="12" class="w-full px-4 py-3 rounded-2xl border-2 border-indigo-200 focus:border-indigo-500 outline-none text-lg font-bold" />
+          <div class="flex gap-2">
+            <button id="cancel-name-btn" class="flex-1 py-3 rounded-2xl bg-slate-100 font-bold">取消</button>
+            <button id="save-name-btn" class="flex-1 py-3 rounded-2xl bg-indigo-600 text-white font-bold">儲存</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      const inp = modal.querySelector("#new-name-input");
+      inp.focus();
+      modal.querySelector("#cancel-name-btn").onclick = () => modal.remove();
+      modal.querySelector("#save-name-btn").onclick = () => {
+        const val = inp.value.trim();
+        if (val) {
+          appData.studentName = val;
+          saveData();
+          showToast("已更新姓名為「" + val + "」");
+          renderHome(container);
+        }
+        modal.remove();
+      };
+    }
+
+    function goNotes(uid) { selectedNoteUnit = uid; switchTab("notes"); }
+    function goAnim(uid) { selectedAnimUnit = uid; switchTab("anim"); }
+
+    /*************************************************************************
+     * 8. 視圖二：知識重點記憶卡（學障友善：口訣＋步驟拆解＋常錯紅綠燈＋語音）
+     *************************************************************************/
+    function renderNotes(container) {
+      const unit = UNITS.find(u => u.id === selectedNoteUnit) || UNITS[0];
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <!-- 單元切換列 -->
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            ${UNITS.map(u => `
+              <button onclick="selectedNoteUnit=${u.id}; renderNotes(document.getElementById('app-main'))"
+                class="px-4 py-3 rounded-2xl font-black text-sm sm:text-base whitespace-nowrap transition flex items-center gap-1.5 border-2 ${u.id === unit.id ? 'bg-indigo-600 text-white border-indigo-600 shadow' : 'card-surface hover:bg-slate-50'}">
+                <span>${u.icon}</span><span>${u.shortTitle} ${u.title}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- 單元標題與快速按鈕 -->
+          <div class="rounded-3xl bg-gradient-to-r ${unit.bgGrad} text-white p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold opacity-90">${unit.shortTitle} 重點記憶卡</div>
+              <h2 class="text-2xl sm:text-3xl font-black">${unit.icon} ${unit.title}</h2>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="goAnim(${unit.id})" class="px-4 py-2.5 rounded-2xl bg-white/25 hover:bg-white/35 font-black text-sm sm:text-base">🎬 看互動動畫</button>
+              <button onclick="startQuizSetup(${unit.id})" class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-sm sm:text-base shadow">✏️ 馬上做題目</button>
+            </div>
+          </div>
+
+          <!-- 知識節點卡片 -->
+          <div class="space-y-4">
+            ${unit.nodes.map((node, idx) => {
+              const speechStr = `${node.name}。${node.mnemonic}。${node.steps.join("。")}。注意常錯的地方：不要${node.trapWrong}，正確做法是${node.trapRight}`;
+              return `
+                <article class="card-surface rounded-3xl border-2 p-5 sm:p-6 shadow-sm space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="px-3 py-1 rounded-xl ${unit.lightBg} ${unit.textCol} font-black text-sm">知識節點 ${node.code}</span>
+                      <h3 class="text-xl font-black">${node.name}</h3>
+                    </div>
+                    <button onclick="speakText(${JSON.stringify(speechStr).replace(/"/g, '&quot;')})"
+                      class="px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm flex items-center gap-1.5 transition">
+                      <span>🔊</span><span>聽老師念一遍</span>
+                    </button>
+                  </div>
+
+                  <!-- 超級記憶口訣 -->
+                  <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-black text-lg sm:text-xl">
+                    ${node.mnemonic}
+                  </div>
+
+                  <!-- 步驟拆解 -->
+                  <div class="space-y-2.5">
+                    <div class="font-bold text-slate-500 text-sm">🪜 一步一步學：</div>
+                    ${node.steps.map((st, sIdx) => `
+                      <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                        <span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">${sIdx + 1}</span>
+                        <p class="font-medium whitespace-pre-line">${st}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+
+                  <!-- 常錯紅綠燈 -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+                      <div class="font-black text-rose-700 text-sm mb-1">🔴 容易搞錯（紅燈停！）</div>
+                      <p class="text-sm text-rose-900">${node.trapWrong}</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                      <div class="font-black text-emerald-700 text-sm mb-1">🟢 正確記法（綠燈行！）</div>
+                      <p class="text-sm text-emerald-900 font-bold">${node.trapRight}</p>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. 視圖三：互動動畫教室（幾何扇形、速率賽車、比值調配、植樹間隔）
+     *************************************************************************/
+    function renderAnimStudio(container) {
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            ${UNITS.map(u => `
+              <button onclick="stopSpeedAnim(); selectedAnimUnit=${u.id}; renderAnimStudio(document.getElementById('app-main'))"
+                class="px-4 py-3 rounded-2xl font-black text-sm sm:text-base whitespace-nowrap transition flex items-center gap-1.5 border-2 ${u.id === selectedAnimUnit ? 'bg-purple-600 text-white border-purple-600 shadow' : 'card-surface hover:bg-slate-50'}">
+                <span>${u.icon}</span><span>${u.shortTitle} ${u.title}動畫</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="anim-stage-host" class="card-surface rounded-3xl border-2 p-4 sm:p-6 shadow-sm"></div>
+        </div>
+      `;
+      mountAnimation(document.getElementById("anim-stage-host"), selectedAnimUnit);
+    }
+
+    function openAnimModal(unitId) {
+      stopSpeedAnim();
+      const unit = UNITS.find(u => u.id === unitId) || UNITS[1];
+      document.getElementById("anim-modal-title").textContent = `🎬 ${unit.shortTitle}「${unit.title}」互動動畫解說`;
+      const body = document.getElementById("anim-modal-body");
+      mountAnimation(body, unitId);
+      const m = document.getElementById("anim-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeAnimModal() {
+      stopSpeedAnim();
+      const m = document.getElementById("anim-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function mountAnimation(host, unitId) {
+      if (unitId === 6) mountSectorAnim(host);
+      else if (unitId === 7) mountSpeedAnim(host);
+      else if (unitId === 5) mountRatioAnim(host);
+      else if (unitId === 8) mountPatternAnim(host);
+    }
+
+    /* --- 動畫 A：單元6 扇形幾何動畫（弧長、周長＋2半徑、面積） --- */
+    function mountSectorAnim(host) {
+      host.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-black text-orange-700">🍕 魔法披薩切切樂：看懂扇形弧長、周長與面積</h3>
+              <p class="text-sm text-slate-600">拖動滑桿改變「圓心角」和「半徑」，觀察橘色弧線和紅色兩條半徑！</p>
+            </div>
+            <button onclick="speakText('扇形的周長，是外面彎彎的弧長，再加上兩條直直的半徑喔！拖動滑桿看看角度改變時，面積和弧長怎麼變！')" class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-sm">🔊 聽動畫解說</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <!-- SVG 視覺化區域 -->
+            <div class="flex flex-col items-center bg-orange-50/60 rounded-3xl p-4 border-2 border-orange-100">
+              <svg id="sector-svg" viewBox="0 0 260 260" class="w-full max-w-[280px] h-auto"></svg>
+              <div class="flex flex-wrap justify-center gap-3 mt-2 text-xs font-bold">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-orange-500 inline-block"></span> 橘線：弧長</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span> 紅線：兩條半徑</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-amber-300 inline-block"></span> 黃區：扇形面積</span>
+              </div>
+            </div>
+
+            <!-- 控制項與即時步驟算式 -->
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border space-y-3">
+                <div>
+                  <div class="flex justify-between font-bold text-sm mb-1">
+                    <span>📐 圓心角：<span id="sec-angle-val" class="text-orange-600 text-lg">90°</span></span>
+                    <span id="sec-frac-val" class="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-800">1/4 圓</span>
+                  </div>
+                  <input id="sec-angle" type="range" min="30" max="360" step="15" value="90" class="w-full" />
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    ${[45, 60, 90, 120, 180, 270].map(a => `<button onclick="setSectorAngle(${a})" class="px-2.5 py-1 rounded-lg bg-white border hover:bg-orange-100 text-xs font-bold">${a}°</button>`).join("")}
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold text-sm mb-1">
+                    <span>📏 半徑：<span id="sec-r-val" class="text-rose-600 text-lg">10</span> 公分</span>
+                    <span class="text-xs text-slate-500">直徑 ＝ <span id="sec-d-val">20</span> 公分</span>
+                  </div>
+                  <input id="sec-r" type="range" min="2" max="20" step="2" value="10" class="w-full" />
+                </div>
+              </div>
+
+              <!-- 即時步驟公式卡 -->
+              <div id="sec-calc-box" class="space-y-2 text-sm sm:text-base"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const angleEl = host.querySelector("#sec-angle");
+      const rEl = host.querySelector("#sec-r");
+
+      function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+      function drawSector() {
+        const angle = parseInt(angleEl.value, 10);
+        const r = parseInt(rEl.value, 10);
+        const d = r * 2;
+        const g = gcd(angle, 360);
+        const fracStr = angle === 360 ? "1 個完整圓" : `${angle/g}/${360/g} 圓`;
+
+        host.querySelector("#sec-angle-val").textContent = angle + "°";
+        host.querySelector("#sec-frac-val").textContent = fracStr;
+        host.querySelector("#sec-r-val").textContent = r;
+        host.querySelector("#sec-d-val").textContent = d;
+
+        const cx = 130, cy = 130, R = 95;
+        const rad = (angle * Math.PI) / 180;
+        const x1 = cx + R;
+        const y1 = cy;
+        const x2 = cx + R * Math.cos(-rad);
+        const y2 = cy + R * Math.sin(-rad);
+        const largeArc = angle > 180 ? 1 : 0;
+
+        const svg = host.querySelector("#sector-svg");
+        if (angle === 360) {
+          svg.innerHTML = `
+            <circle cx="${cx}" cy="${cy}" r="${R}" fill="#fde68a" stroke="#f97316" stroke-width="6" />
+            <circle cx="${cx}" cy="${cy}" r="5" fill="#dc2626" />
+            <line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="#dc2626" stroke-width="4" stroke-dasharray="6,4" />
+            <text x="${cx + 40}" y="${cy - 8}" fill="#dc2626" font-size="14" font-weight="900">半徑 ${r}</text>
+          `;
+        } else {
+          const pathFill = `M ${cx} ${cy} L ${x1} ${y1} A ${R} ${R} 0 ${largeArc} 0 ${x2} ${y2} Z`;
+          const pathArc = `M ${x1} ${y1} A ${R} ${R} 0 ${largeArc} 0 ${x2} ${y2}`;
+          svg.innerHTML = `
+            <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5" />
+            <path d="${pathFill}" fill="#fde68a" />
+            <path d="${pathArc}" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round" class="glow-orange" />
+            <line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="#e11d48" stroke-width="5" stroke-linecap="round" />
+            <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#e11d48" stroke-width="5" stroke-linecap="round" />
+            <circle cx="${cx}" cy="${cy}" r="6" fill="#1e293b" />
+            <text x="${cx + 35}" y="${cy + 18}" fill="#e11d48" font-size="13" font-weight="900">半徑 ${r}</text>
+            <text x="${cx - 18}" y="${cy + 4}" fill="#7c2d12" font-size="13" font-weight="900">${angle}°</text>
+          `;
+        }
+
+        const ratio = angle / 360;
+        const arcLen = +(d * 3.14 * ratio).toFixed(2);
+        const perim = angle === 360 ? arcLen : +(arcLen + r * 2).toFixed(2);
+        const area = +(r * r * 3.14 * ratio).toFixed(2);
+
+        host.querySelector("#sec-calc-box").innerHTML = `
+          <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200">
+            <div class="font-black text-orange-800">① 弧長（橘色彎線）</div>
+            <div class="text-slate-700">${d} × 3.14 × (${angle}/360) ＝ <b class="text-orange-700 text-lg">${arcLen}</b> 公分</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="font-black text-rose-800">② 扇形周長（弧長 ＋ 2條紅色半徑）</div>
+            <div class="text-slate-700">${angle === 360 ? `完整圓周長 ＝ <b class="text-rose-700 text-lg">${perim}</b> 公分` : `${arcLen} ＋ ${r} ＋ ${r} ＝ <b class="text-rose-700 text-lg">${perim}</b> 公分`}</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="font-black text-amber-900">③ 扇形面積（黃色披薩區）</div>
+            <div class="text-slate-700">${r} × ${r} × 3.14 × (${angle}/360) ＝ <b class="text-amber-800 text-lg">${area}</b> 平方公分</div>
+          </div>
+        `;
+      }
+
+      window.setSectorAngle = (a) => { angleEl.value = a; drawSector(); };
+      angleEl.oninput = drawSector;
+      rEl.oninput = drawSector;
+      drawSector();
+    }
+
+    /* --- 動畫 B：單元7 速率賽車模擬器 ＋ 距速時魔法三角形 ＋ 單位換算 --- */
+    function stopSpeedAnim() {
+      speedAnimRunning = false;
+      if (speedAnimReq) cancelAnimationFrame(speedAnimReq);
+      speedAnimReq = null;
+    }
+
+    function mountSpeedAnim(host) {
+      host.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-black text-emerald-700">🚗 速率賽車模擬器：看懂「距離 ＝ 速率 × 時間」</h3>
+              <p class="text-sm text-slate-600">設定車子速率和行駛時間，按下「出發！」親眼看看車子跑了多遠！</p>
+            </div>
+            <button onclick="speakText('距離等於速率乘以時間！如果車子每秒跑10公尺，跑了5秒，就會跑出50公尺。按按看下方的魔法三角形，遮住哪一個，就能看到它的公式喔！')" class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-sm">🔊 聽動畫解說</button>
+          </div>
+
+          <!-- 賽車動畫跑道 -->
+          <div class="p-4 rounded-3xl bg-emerald-50 border-2 border-emerald-200 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="font-bold text-sm block mb-1">⚡ 速率：<span id="sp-v-val" class="text-orange-600 text-lg">10</span> 公尺/秒</label>
+                <input id="sp-v" type="range" min="5" max="30" step="5" value="10" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-sm block mb-1">⏱️ 時間：<span id="sp-t-val" class="text-emerald-700 text-lg">5</span> 秒</label>
+                <input id="sp-t" type="range" min="1" max="10" step="1" value="5" class="w-full" />
+              </div>
+            </div>
+
+            <!-- 跑道視覺區 -->
+            <div class="relative bg-slate-800 rounded-2xl p-4 pt-8 pb-6 overflow-hidden text-white">
+              <div class="flex justify-between text-xs text-slate-300 font-bold mb-1">
+                <span>起點 0m</span>
+                <span id="sp-mid-mark">150m</span>
+                <span>終點 300m</span>
+              </div>
+              <div class="h-3 bg-slate-600 rounded-full relative overflow-hidden">
+                <div id="sp-bar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 rounded-full transition-none" style="width:0%"></div>
+              </div>
+              <div id="sp-car" class="absolute top-1 text-3xl select-none" style="left: 12px; transform: scaleX(-1);">🚗</div>
+              <div class="mt-4 flex flex-wrap justify-between items-center gap-2 text-sm">
+                <div>經過時間：<b id="sp-now-t" class="text-emerald-300 text-lg">0.0</b> 秒</div>
+                <div>已跑距離：<b id="sp-now-d" class="text-amber-300 text-lg">0</b> 公尺</div>
+                <div class="text-xs text-slate-300">目標距離：<b id="sp-target-d">50</b> 公尺</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button id="sp-play-btn" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow">▶️ 出發！</button>
+              <button id="sp-reset-btn" class="px-5 py-2.5 rounded-2xl bg-white border-2 border-emerald-300 text-emerald-800 font-bold">🔄 回到起點</button>
+              <div id="sp-formula-live" class="flex-1 flex items-center justify-end font-black text-emerald-900 text-base sm:text-lg">
+                距離 ＝ 10 × 5 ＝ 50 公尺
+              </div>
+            </div>
+          </div>
+
+          <!-- 下方兩欄：距速時魔法三角形 ＋ 單位換算器 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 互動魔法三角形 -->
+            <div class="p-4 rounded-3xl bg-blue-50 border-2 border-blue-200 text-center space-y-3">
+              <h4 class="font-black text-blue-800">🔺 點一點「距速時」魔法三角形</h4>
+              <p class="text-xs text-blue-700">點選你想求的項目，它會變透明並顯示公式！</p>
+              <div class="flex flex-col items-center gap-2 py-2">
+                <button onclick="showTriFormula('d')" class="w-28 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-lg shadow">距離 (距)</button>
+                <div class="text-xs font-black text-slate-400">─────── ÷ ───────</div>
+                <div class="flex items-center gap-3">
+                  <button onclick="showTriFormula('v')" class="w-28 py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black text-lg shadow">速率 (速)</button>
+                  <span class="font-black text-xl text-slate-500">×</span>
+                  <button onclick="showTriFormula('t')" class="w-28 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg shadow">時間 (時)</button>
+                </div>
+              </div>
+              <div id="tri-result" class="p-3 rounded-2xl bg-white border border-blue-200 font-black text-blue-900 text-base">
+                👆 點上面任一顆按鈕看公式！
+              </div>
+            </div>
+
+            <!-- 單位換算小幫手 -->
+            <div class="p-4 rounded-3xl bg-amber-50 border-2 border-amber-200 space-y-3">
+              <h4 class="font-black text-amber-900">⚙️ 秒速・分速・時速 換算齒輪</h4>
+              <p class="text-xs text-amber-800">輸入一個「秒速（公尺/秒）」，看看變成分速和時速有多遠！</p>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm">秒速：</span>
+                <input id="conv-sec" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-xl border-2 border-amber-300 font-black text-lg bg-white text-center" />
+                <span class="font-bold text-sm">公尺/秒</span>
+              </div>
+              <div id="conv-out" class="space-y-2 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const vEl = host.querySelector("#sp-v");
+      const tEl = host.querySelector("#sp-t");
+      const playBtn = host.querySelector("#sp-play-btn");
+      const resetBtn = host.querySelector("#sp-reset-btn");
+      const bar = host.querySelector("#sp-bar");
+      const car = host.querySelector("#sp-car");
+
+      function updateStaticSpeed() {
+        const v = +vEl.value, t = +tEl.value;
+        host.querySelector("#sp-v-val").textContent = v;
+        host.querySelector("#sp-t-val").textContent = t;
+        host.querySelector("#sp-target-d").textContent = v * t;
+        host.querySelector("#sp-formula-live").textContent = `距離 ＝ ${v} × ${t} ＝ ${v * t} 公尺`;
+        resetCar();
+      }
+
+      function resetCar() {
+        stopSpeedAnim();
+        speedAnimElapsed = 0;
+        bar.style.width = "0%";
+        car.style.left = "12px";
+        host.querySelector("#sp-now-t").textContent = "0.0";
+        host.querySelector("#sp-now-d").textContent = "0";
+        playBtn.textContent = "▶️ 出發！";
+      }
+
+      playBtn.onclick = () => {
+        if (speedAnimRunning) {
+          stopSpeedAnim();
+          playBtn.textContent = "▶️ 繼續跑";
+          return;
+        }
+        const v = +vEl.value, targetT = +tEl.value;
+        if (speedAnimElapsed >= targetT) speedAnimElapsed = 0;
+        speedAnimRunning = true;
+        playBtn.textContent = "⏸️ 暫停";
+        let lastTime = performance.now();
+
+        function step(now) {
+          if (!speedAnimRunning) return;
+          const dt = (now - lastTime) / 1000;
+          lastTime = now;
+          // Speed up animation slightly so 10s takes ~4 seconds real time
+          speedAnimElapsed = Math.min(targetT, speedAnimElapsed + dt * 2);
+          const dist = v * speedAnimElapsed;
+          const pct = Math.min(100, (dist / 300) * 100);
+          bar.style.width = pct + "%";
+          car.style.left = `calc(${pct}% - ${pct > 85 ? 36 : 0}px + 8px)`;
+          host.querySelector("#sp-now-t").textContent = speedAnimElapsed.toFixed(1);
+          host.querySelector("#sp-now-d").textContent = Math.round(dist);
+
+          if (speedAnimElapsed < targetT) {
+            speedAnimReq = requestAnimationFrame(step);
+          } else {
+            speedAnimRunning = false;
+            playBtn.textContent = "🔄 再跑一次";
+          }
+        }
+        speedAnimReq = requestAnimationFrame(step);
+      };
+
+      resetBtn.onclick = resetCar;
+      vEl.oninput = updateStaticSpeed;
+      tEl.oninput = updateStaticSpeed;
+      updateStaticSpeed();
+
+      window.showTriFormula = (type) => {
+        const res = host.querySelector("#tri-result");
+        if (type === "d") res.innerHTML = "🔵 遮住距離 → <span class='text-blue-700'>距離 ＝ 速率 × 時間</span>";
+        if (type === "v") res.innerHTML = "🟠 遮住速率 → <span class='text-orange-700'>速率 ＝ 距離 ÷ 時間</span>";
+        if (type === "t") res.innerHTML = "🟢 遮住時間 → <span class='text-emerald-700'>時間 ＝ 距離 ÷ 速率</span>";
+      };
+
+      const convInp = host.querySelector("#conv-sec");
+      function updateConv() {
+        const s = Math.max(0, Number(convInp.value) || 0);
+        const m = +(s * 60).toFixed(2);
+        const hM = +(m * 60).toFixed(2);
+        const hKm = +(hM / 1000).toFixed(2);
+        host.querySelector("#conv-out").innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white border">➡️ 變分速（× 60）：<span class="text-orange-600 text-base">${m} 公尺/分</span></div>
+          <div class="p-2.5 rounded-xl bg-white border">➡️ 變時速（再 × 60）：<span class="text-emerald-700 text-base">${hM} 公尺/時 ＝ ${hKm} 公里/時</span></div>
+        `;
+      }
+      convInp.oninput = updateConv;
+      updateConv();
+    }
+
+    /* --- 動畫 C：單元5 果汁調配實驗室（比與比值、相等的比） --- */
+    function mountRatioAnim(host) {
+      host.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-black text-blue-700">🧃 奶茶調配實驗室：看懂比、比值與相等的比</h3>
+              <p class="text-sm text-slate-600">調整紅茶和牛奶的杯數，再按下「放大倍數」，觀察味道（比值）會不會改變！</p>
+            </div>
+            <button onclick="speakText('紅茶和牛奶一起放大兩倍或三倍，杯數變多了，但是比值完全沒有變，喝起來一樣好喝，這就是相等的比喔！')" class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-sm">🔊 聽動畫解說</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+            <div class="p-4 rounded-3xl bg-blue-50 border-2 border-blue-200 space-y-4">
+              <div>
+                <label class="font-bold text-sm block mb-1">🧋 紅茶（前項）：<span id="rt-a-val" class="text-amber-700 text-lg">2</span> 杯</label>
+                <input id="rt-a" type="range" min="1" max="5" value="2" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-sm block mb-1">🥛 牛奶（後項）：<span id="rt-b-val" class="text-blue-700 text-lg">3</span> 杯</label>
+                <input id="rt-b" type="range" min="1" max="5" value="3" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-sm block mb-1">🔍 同時放大倍數：<span id="rt-k-val" class="text-indigo-700 text-lg">1</span> 倍</label>
+                <div class="flex gap-2">
+                  ${[1, 2, 3, 4].map(k => `<button onclick="setRatioMult(${k})" class="flex-1 py-2 rounded-xl bg-white border-2 border-blue-200 hover:bg-blue-600 hover:text-white font-black transition">× ${k}</button>`).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-3xl bg-white border-2 border-slate-200 space-y-4">
+              <div class="space-y-2">
+                <div class="text-xs font-bold text-slate-500">🧋 紅茶杯數：</div>
+                <div id="rt-cups-a" class="flex flex-wrap gap-1.5 text-2xl"></div>
+                <div class="text-xs font-bold text-slate-500 pt-1">🥛 牛奶杯數：</div>
+                <div id="rt-cups-b" class="flex flex-wrap gap-1.5 text-2xl"></div>
+              </div>
+              <div id="rt-result" class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1 text-sm sm:text-base font-bold"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      let mult = 1;
+      const aEl = host.querySelector("#rt-a");
+      const bEl = host.querySelector("#rt-b");
+      function gcd(x, y) { return y === 0 ? x : gcd(y, x % y); }
+
+      function renderRatio() {
+        const a0 = +aEl.value, b0 = +bEl.value;
+        const a = a0 * mult, b = b0 * mult;
+        const g = gcd(a, b);
+        host.querySelector("#rt-a-val").textContent = a0;
+        host.querySelector("#rt-b-val").textContent = b0;
+        host.querySelector("#rt-k-val").textContent = mult;
+        host.querySelector("#rt-cups-a").innerHTML = "🧋".repeat(a);
+        host.querySelector("#rt-cups-b").innerHTML = "🥛".repeat(b);
+        host.querySelector("#rt-result").innerHTML = `
+          <div>目前的比：<span class="text-indigo-700 text-xl font-black">${a} ： ${b}</span></div>
+          <div>最簡單整數比：<span class="text-emerald-700 font-black">${a/g} ： ${b/g}</span></div>
+          <div>比值（前 ÷ 後）：${a} ÷ ${b} ＝ <span class="text-orange-600 font-black">${a/g}/${b/g}（約 ${(a/b).toFixed(2)}）</span></div>
+          <div class="text-xs text-indigo-600 pt-1">✨ 不管放大幾倍，比值永遠不變，喝起來一樣甜！</div>
+        `;
+      }
+      window.setRatioMult = (k) => { mult = k; renderRatio(); };
+      aEl.oninput = renderRatio;
+      bEl.oninput = renderRatio;
+      renderRatio();
+    }
+
+    /* --- 動畫 D：單元8 植樹間隔模擬器 --- */
+    function mountPatternAnim(host) {
+      host.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-black text-purple-700">🌳 種樹間隔模擬器：一眼看懂 ＋1、不變、－1</h3>
+              <p class="text-sm text-slate-600">切換不同種法，數一數「樹有幾棵」和「中間的間隔有幾個」！</p>
+            </div>
+            <button onclick="speakText('先算出中間有幾個間隔。如果兩端都種，樹比間隔多一棵；只種一端，樹和間隔一樣多；兩端都不種，樹比間隔少一棵喔！')" class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-sm">🔊 聽動畫解說</button>
+          </div>
+
+          <div class="p-4 rounded-3xl bg-purple-50 border-2 border-purple-200 space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setTreeMode('both')" id="tm-both" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-2xl font-black text-sm border-2 bg-purple-600 text-white border-purple-600">兩端都種（＋1）</button>
+              <button onclick="setTreeMode('one')" id="tm-one" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-2xl font-black text-sm border-2 bg-white text-purple-800 border-purple-200">只種一端（不變）</button>
+              <button onclick="setTreeMode('none')" id="tm-none" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-2xl font-black text-sm border-2 bg-white text-purple-800 border-purple-200">兩端都不種（－1）</button>
+            </div>
+
+            <div>
+              <label class="font-bold text-sm block mb-1">📏 間隔數：<span id="tr-gap-val" class="text-purple-700 text-lg">5</span> 個間隔（每個間隔 10 公尺，總長 <span id="tr-len-val">50</span> 公尺）</label>
+              <input id="tr-gap" type="range" min="2" max="8" value="5" class="w-full" />
+            </div>
+
+            <!-- 道路與樹木視覺區 -->
+            <div id="tr-stage" class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 overflow-x-auto"></div>
+
+            <div id="tr-summary" class="p-4 rounded-2xl bg-white border-2 border-purple-200 text-center font-black text-lg text-purple-900"></div>
+          </div>
+        </div>
+      `;
+
+      let mode = "both";
+      const gapEl = host.querySelector("#tr-gap");
+
+      function drawTrees() {
+        const gaps = +gapEl.value;
+        host.querySelector("#tr-gap-val").textContent = gaps;
+        host.querySelector("#tr-len-val").textContent = gaps * 10;
+
+        ["both", "one", "none"].forEach(m => {
+          const btn = host.querySelector("#tm-" + m);
+          btn.className = m === mode
+            ? "flex-1 min-w-[120px] py-2.5 px-3 rounded-2xl font-black text-sm border-2 bg-purple-600 text-white border-purple-600 shadow"
+            : "flex-1 min-w-[120px] py-2.5 px-3 rounded-2xl font-black text-sm border-2 bg-white text-purple-800 border-purple-200";
+        });
+
+        let trees = gaps;
+        let formula = `${gaps} 個間隔 ＝ ${gaps} 棵樹`;
+        if (mode === "both") { trees = gaps + 1; formula = `${gaps} 個間隔 ＋ 1 ＝ ${trees} 棵樹`; }
+        if (mode === "none") { trees = gaps - 1; formula = `${gaps} 個間隔 － 1 ＝ ${trees} 棵樹`; }
+
+        let html = `<div class="flex items-end justify-between min-w-[320px] px-2">`;
+        for (let i = 0; i <= gaps; i++) {
+          const hasTree = (mode === "both") || (mode === "one" && i < gaps) || (mode === "none" && i > 0 && i < gaps);
+          html += `
+            <div class="flex flex-col items-center">
+              <div class="text-3xl sm:text-4xl h-10 flex items-center">${hasTree ? "🌳" : "🚩"}</div>
+              <div class="w-2 h-2 rounded-full ${hasTree ? 'bg-emerald-600' : 'bg-slate-300'} mt-1"></div>
+            </div>
+          `;
+          if (i < gaps) {
+            html += `
+              <div class="flex-1 flex flex-col items-center justify-end pb-0.5 mx-0.5">
+                <span class="text-xs font-black text-purple-700 bg-purple-100 px-1.5 rounded mb-1">第${i+1}段</span>
+                <div class="w-full h-1.5 bg-amber-400 rounded-full"></div>
+              </div>
+            `;
+          }
+        }
+        html += `</div>`;
+        host.querySelector("#tr-stage").innerHTML = html;
+        host.querySelector("#tr-summary").innerHTML = `✨ 總結：${formula}（🚩表示端點沒種樹）`;
+      }
+
+      window.setTreeMode = (m) => { mode = m; drawTrees(); };
+      gapEl.oninput = drawTrees;
+      drawTrees();
+    }
+
+    /*************************************************************************
+     * 10. 視圖四：題庫練習系統（每單元30題、精選10題、錯題重練、即時解析）
+     *************************************************************************/
+    function startQuizSetup(unitId) {
+      quizState = { step: "setup", unitId };
+      switchTab("quiz");
+    }
+
+    function renderQuizTab(container) {
+      if (!quizState) {
+        quizState = { step: "setup", unitId: 5 };
+      }
+      if (quizState.step === "setup") renderQuizSetup(container);
+      else if (quizState.step === "playing") renderQuizPlaying(container);
+      else if (quizState.step === "result") renderQuizResult(container);
+    }
+
+    function renderQuizSetup(container) {
+      const unit = UNITS.find(u => u.id === quizState.unitId) || UNITS[0];
+      const wrongCount = (appData.wrongPool[unit.id] || []).length;
+
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade max-w-3xl mx-auto">
+          <div class="text-center space-y-1">
+            <h2 class="text-2xl sm:text-3xl font-black text-indigo-700">✏️ 選擇練習單元與模式</h2>
+            <p class="text-sm text-slate-600">每題都有語音朗讀、詳細步驟解說與知識節點，可以重複練習！</p>
+          </div>
+
+          <!-- 選擇單元 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${UNITS.map(u => `
+              <button onclick="quizState.unitId=${u.id}; renderQuizSetup(document.getElementById('app-main'))"
+                class="p-3.5 rounded-2xl border-2 text-center transition ${u.id === unit.id ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' : 'card-surface hover:bg-slate-50'}">
+                <div class="text-3xl mb-1">${u.icon}</div>
+                <div class="text-xs font-bold opacity-80">${u.shortTitle}</div>
+                <div class="font-black text-sm">${u.title}</div>
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- 選擇練習模式 -->
+          <div class="card-surface rounded-3xl border-2 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center gap-3 border-b pb-3">
+              <span class="text-3xl">${unit.icon}</span>
+              <div>
+                <h3 class="text-xl font-black">${unit.shortTitle}：${unit.title}</h3>
+                <p class="text-xs text-slate-500">本單元共有 30 題精選題目（選擇題 ＋ 是非題）</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="beginQuiz(${unit.id}, 'quick10')" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-left space-y-1 transition">
+                <div class="text-2xl">🌟</div>
+                <div class="font-black text-emerald-900 text-lg">精選 10 題</div>
+                <p class="text-xs text-emerald-700">隨機抽出 10 題，時間剛剛好，專注力最棒！</p>
+              </button>
+
+              <button onclick="beginQuiz(${unit.id}, 'all30')" class="p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 text-left space-y-1 transition">
+                <div class="text-2xl">🏆</div>
+                <div class="font-black text-indigo-900 text-lg">完整 30 題</div>
+                <p class="text-xs text-indigo-700">完整練習本單元所有 30 題，徹底把觀念學會！</p>
+              </button>
+
+              <button onclick="beginQuiz(${unit.id}, 'wrong')" ${wrongCount === 0 ? 'disabled' : ''}
+                class="p-4 rounded-2xl border-2 text-left space-y-1 transition ${wrongCount > 0 ? 'bg-rose-50 hover:bg-rose-100 border-rose-300' : 'bg-slate-50 border-slate-200 opacity-50 cursor-not-allowed'}">
+                <div class="text-2xl">🩹</div>
+                <div class="font-black text-rose-900 text-lg">錯題重練 (${wrongCount}題)</div>
+                <p class="text-xs text-rose-700">${wrongCount > 0 ? '專門練習之前答錯的題目，答對就會消除！' : '太棒了！目前沒有錯題。'}</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function beginQuiz(unitId, mode) {
+      let pool = QUESTIONS.filter(q => q.unit === unitId);
+      let list = [];
+      let modeLabel = "完整30題";
+      if (mode === "quick10") {
+        list = shuffle(pool).slice(0, 10);
+        modeLabel = "精選10題";
+      } else if (mode === "wrong") {
+        const wrongIds = appData.wrongPool[unitId] || [];
+        list = pool.filter(q => wrongIds.includes(q.id));
+        modeLabel = "錯題重練";
+        if (list.length === 0) {
+          showToast("目前沒有錯題喔！");
+          return;
+        }
+      } else {
+        list = [...pool]; // All 30 in structured knowledge-node order
+      }
+
+      quizState = {
+        step: "playing",
+        unitId,
+        mode,
+        modeLabel,
+        questions: list,
+        index: 0,
+        answered: false,
+        chosen: null,
+        correctCount: 0,
+        wrongList: [],
+        nodeResults: {} // nodeName -> { correct, total }
+      };
+      renderQuizPlaying(document.getElementById("app-main"));
+    }
+
+    function renderQuizPlaying(container) {
+      const st = quizState;
+      const q = st.questions[st.index];
+      const unit = UNITS.find(u => u.id === st.unitId);
+      const pct = Math.round(((st.index + (st.answered ? 1 : 0)) / st.questions.length) * 100);
+      const options = q.type === "tf" ? ["⭕ 正確（對）", "❌ 錯誤（錯）"] : q.options;
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-4 animate-fade">
+          <!-- 頂部進度條 -->
+          <div class="card-surface rounded-2xl border p-3.5 flex items-center justify-between gap-3">
+            <button onclick="openConfirmModal('離開本次練習？','現在離開不會儲存這次的成績喔！', () => { quizState.step='setup'; renderQuizTab(document.getElementById('app-main')); })"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm">← 退出</button>
+            <div class="flex-1">
+              <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
+                <span>${unit.icon} ${unit.shortTitle}（${st.modeLabel}）</span>
+                <span>第 ${st.index + 1} / ${st.questions.length} 題</span>
+              </div>
+              <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-black text-sm">
+              答對 ${st.correctCount}
+            </div>
+          </div>
+
+          <!-- 題目卡片 -->
+          <div class="card-surface rounded-3xl border-2 p-5 sm:p-7 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-black text-xs sm:text-sm">
+                  ${q.type === "tf" ? "是非題" : "選擇題"}
+                </span>
+                <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm">
+                  🏷️ 知識節點：${q.node}
+                </span>
+              </div>
+              <button onclick="speakText(${JSON.stringify(q.q + (q.type === 'mc' ? '。選項有：' + q.options.map((o,i)=> (i+1)+'、'+o).join('，') : '')).replace(/"/g, '&quot;')})"
+                class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm flex items-center gap-1">
+                <span>🔊</span><span>念題目</span>
+              </button>
+            </div>
+
+            <!-- 題幹文字 -->
+            <div class="q-text text-xl sm:text-2xl font-black leading-relaxed text-slate-800">
+              ${q.q}
+            </div>
+
+            <!-- 選項按鈕 -->
+            <div class="grid grid-cols-1 ${q.type === 'tf' ? 'sm:grid-cols-2' : ''} gap-3">
+              ${options.map((opt, idx) => {
+                let cls = "card-surface border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50";
+                let badge = q.type === "tf" ? "" : `<span class="w-8 h-8 rounded-xl bg-slate-100 font-black flex items-center justify-center shrink-0">${["A","B","C","D"][idx]}</span>`;
+                if (st.answered) {
+                  if (idx === q.ans) {
+                    cls = "bg-emerald-50 border-2 border-emerald-500 text-emerald-900 shadow-sm";
+                    badge = `<span class="w-8 h-8 rounded-xl bg-emerald-500 text-white font-black flex items-center justify-center shrink-0">✓</span>`;
+                  } else if (idx === st.chosen && idx !== q.ans) {
+                    cls = "bg-rose-50 border-2 border-rose-500 text-rose-900";
+                    badge = `<span class="w-8 h-8 rounded-xl bg-rose-500 text-white font-black flex items-center justify-center shrink-0">✕</span>`;
+                  } else {
+                    cls = "card-surface border-2 border-slate-100 opacity-60";
+                  }
+                }
+                return `
+                  <button onclick="answerQuestion(${idx})" ${st.answered ? "disabled" : ""}
+                    class="w-full p-4 rounded-2xl text-left font-bold text-base sm:text-lg transition flex items-center gap-3 min-h-[60px] ${cls}">
+                    ${badge}
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- 答題後的詳細說明與動畫按鈕 -->
+            ${st.answered ? `
+              <div class="p-4 sm:p-5 rounded-2xl border-2 animate-fade space-y-3 ${st.chosen === q.ans ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-black text-lg ${st.chosen === q.ans ? 'text-emerald-800' : 'text-amber-900'}">
+                    ${st.chosen === q.ans ? '🎉 太棒了！答對了！' : '💪 沒關係！我們一起看解題步驟：'}
+                  </div>
+                  <button onclick="speakText(${JSON.stringify(q.exp).replace(/"/g, '&quot;')})" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white font-bold text-sm shadow-sm">🔊 念解說</button>
+                </div>
+
+                <p class="font-medium text-slate-800 leading-relaxed">${q.exp}</p>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10">
+                  ${q.anim ? `
+                    <button onclick="openAnimModal(${q.unit})" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-sm shadow flex items-center gap-1.5">
+                      <span>🎬</span><span>看互動動畫懂原理</span>
+                    </button>
+                  ` : `<span class="text-xs font-bold text-slate-500">📌 知識節點：${q.node}</span>`}
+
+                  <button onclick="nextQuestion()" class="ml-auto px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-base shadow-md">
+                    ${st.index + 1 < st.questions.length ? "下一題 ➡️" : "看這次成績 🏆"}
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuestion(chosenIdx) {
+      if (quizState.answered) return;
+      stopSpeech();
+      const q = quizState.questions[quizState.index];
+      quizState.answered = true;
+      quizState.chosen = chosenIdx;
+
+      if (!quizState.nodeResults[q.node]) {
+        quizState.nodeResults[q.node] = { correct: 0, total: 0 };
+      }
+      quizState.nodeResults[q.node].total++;
+
+      const isCorrect = chosenIdx === q.ans;
+      const wp = appData.wrongPool[q.unit] || [];
+
+      if (isCorrect) {
+        quizState.correctCount++;
+        quizState.nodeResults[q.node].correct++;
+        // Remove from wrongPool if it was there
+        const pos = wp.indexOf(q.id);
+        if (pos !== -1) wp.splice(pos, 1);
+      } else {
+        quizState.wrongList.push(q);
+        if (!wp.includes(q.id)) wp.push(q.id);
+      }
+      appData.wrongPool[q.unit] = wp;
+      saveData();
+
+      renderQuizPlaying(document.getElementById("app-main"));
+    }
+
+    function nextQuestion() {
+      stopSpeech();
+      if (quizState.index + 1 < quizState.questions.length) {
+        quizState.index++;
+        quizState.answered = false;
+        quizState.chosen = null;
+        renderQuizPlaying(document.getElementById("app-main"));
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      const st = quizState;
+      const total = st.questions.length;
+      const score = Math.round((st.correctCount / total) * 100);
+      const now = new Date();
+      const dateStr = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+      appData.records.push({
+        id: "rec_" + Date.now(),
+        timestamp: Date.now(),
+        dateStr,
+        unitId: st.unitId,
+        mode: st.modeLabel,
+        score,
+        correct: st.correctCount,
+        total,
+        nodeResults: st.nodeResults
+      });
+      saveData();
+
+      st.finalScore = score;
+      st.step = "result";
+      renderQuizResult(document.getElementById("app-main"));
+    }
+
+    function renderQuizResult(container) {
+      const st = quizState;
+      const unit = UNITS.find(u => u.id === st.unitId);
+      const stars = st.finalScore >= 90 ? "⭐⭐⭐" : st.finalScore >= 70 ? "⭐⭐" : "⭐";
+      const cheer = st.finalScore >= 90 ? "超級厲害！你已經完全掌握這個單元了！"
+                  : st.finalScore >= 70 ? "表現很棒喔！把錯的題目再看一次就滿分了！"
+                  : "加油！你完成了練習很棒，我們看看動畫和重點再試一次吧！";
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5 animate-fade">
+          <div class="card-surface rounded-3xl border-2 p-6 sm:p-8 text-center shadow-md space-y-4">
+            <div class="text-5xl">${stars}</div>
+            <div class="text-sm font-bold text-slate-500">${unit.shortTitle} ${unit.title}（${st.modeLabel}）</div>
+            <div class="text-5xl sm:text-6xl font-black text-indigo-600">${st.finalScore} <span class="text-2xl">分</span></div>
+            <p class="font-bold text-slate-700 text-lg">${cheer}</p>
+            <div class="inline-flex gap-4 bg-slate-100 px-5 py-2.5 rounded-2xl font-bold text-sm">
+              <span class="text-emerald-700">✅ 答對：${st.correctCount} 題</span>
+              <span class="text-rose-600">❌ 答錯：${st.questions.length - st.correctCount} 題</span>
+            </div>
+
+            <!-- 知識節點表現 -->
+            <div class="text-left pt-4 border-t space-y-2">
+              <div class="font-black text-sm text-slate-600">📊 本次各「知識節點」表現：</div>
+              ${Object.entries(st.nodeResults).map(([nodeName, nr]) => {
+                const p = Math.round((nr.correct / nr.total) * 100);
+                const col = p >= 80 ? "bg-emerald-500" : p >= 60 ? "bg-amber-500" : "bg-rose-500";
+                return `
+                  <div class="p-3 rounded-2xl bg-slate-50 border">
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span>${nodeName}</span>
+                      <span>${nr.correct}/${nr.total} 題 (${p}%)</span>
+                    </div>
+                    <div class="h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full ${col} rounded-full" style="width:${p}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 pt-4">
+              <button onclick="beginQuiz(${st.unitId}, '${st.mode}')" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black shadow">🔄 再練習一次</button>
+              ${st.wrongList.length > 0 ? `<button onclick="beginQuiz(${st.unitId}, 'wrong')" class="px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black shadow">🩹 馬上重練錯題</button>` : ""}
+              <button onclick="switchTab('stats')" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow">📈 看成績曲線圖</button>
+            </div>
+          </div>
+
+          <!-- 錯題清單回顧 -->
+          ${st.wrongList.length > 0 ? `
+            <div class="card-surface rounded-3xl border-2 p-5 space-y-3">
+              <h3 class="font-black text-lg text-rose-700">📝 本次錯題小筆記（共 ${st.wrongList.length} 題）</h3>
+              ${st.wrongList.map((wq, i) => `
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+                  <div class="text-xs font-bold text-amber-800">🏷️ ${wq.node}</div>
+                  <div class="font-bold text-slate-900">${i+1}. ${wq.q}</div>
+                  <div class="text-sm font-black text-emerald-700">✅ 正確答案：${wq.type === 'tf' ? (wq.ans === 0 ? '⭕ 正確' : '❌ 錯誤') : wq.options[wq.ans]}</div>
+                  <div class="text-sm text-slate-700">💡 解析：${wq.exp}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 11. 視圖五：學習紀錄與成績曲線圖 (Responsive SVG Chart)
+     *************************************************************************/
+    function renderStats(container) {
+      const filtered = selectedStatsUnit === "all"
+        ? appData.records
+        : appData.records.filter(r => r.unitId === selectedStatsUnit);
+
+      // Aggregate knowledge node mastery across all records
+      const nodeAgg = {};
+      appData.records.forEach(r => {
+        if (!r.nodeResults) return;
+        Object.entries(r.nodeResults).forEach(([k, v]) => {
+          if (!nodeAgg[k]) nodeAgg[k] = { correct: 0, total: 0 };
+          nodeAgg[k].correct += v.correct;
+          nodeAgg[k].total += v.total;
+        });
+      });
+
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-black text-indigo-700">📈 ${escapeHtml(appData.studentName)} 的成績曲線與學習紀錄</h2>
+              <p class="text-sm text-slate-600">每次練習都會自動畫成曲線圖，看見自己的進步！</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openShareModal()" class="px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-sm">💾 備份紀錄</button>
+              ${appData.records.length > 0 ? `<button onclick="clearAllRecords()" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-700 font-bold text-sm">🗑️ 清除紀錄</button>` : ""}
+            </div>
+          </div>
+
+          <!-- 單元篩選器 -->
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            <button onclick="selectedStatsUnit='all'; renderStats(document.getElementById('app-main'))"
+              class="px-4 py-2 rounded-xl font-bold text-sm whitespace-nowrap border-2 ${selectedStatsUnit === 'all' ? 'bg-indigo-600 text-white border-indigo-600' : 'card-surface'}">全部單元</button>
+            ${UNITS.map(u => `
+              <button onclick="selectedStatsUnit=${u.id}; renderStats(document.getElementById('app-main'))"
+                class="px-4 py-2 rounded-xl font-bold text-sm whitespace-nowrap border-2 ${selectedStatsUnit === u.id ? 'bg-indigo-600 text-white border-indigo-600' : 'card-surface'}">
+                ${u.icon} ${u.shortTitle}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- 成績曲線圖卡片 -->
+          <div class="card-surface rounded-3xl border-2 p-4 sm:p-6 shadow-sm">
+            <h3 class="font-black text-lg mb-3">📊 成績進步曲線圖</h3>
+            ${filtered.length === 0 ? `
+              <div class="py-12 text-center space-y-3 bg-slate-50 rounded-2xl">
+                <div class="text-5xl">🌱</div>
+                <p class="font-bold text-slate-500">目前還沒有練習紀錄喔！去做一次測驗，這裡就會畫出你的成績曲線！</p>
+                <button onclick="startQuizSetup(${selectedStatsUnit === 'all' ? 5 : selectedStatsUnit})" class="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold">✏️ 馬上開始練習</button>
+              </div>
+            ` : `
+              <div class="w-full overflow-x-auto">
+                ${buildTrendChartSVG(filtered.slice(-15))}
+              </div>
+              <p class="text-xs text-slate-500 text-center mt-2">顯示最近 ${Math.min(15, filtered.length)} 次練習紀錄（綠色虛線為 80 分優秀目標線）</p>
+            `}
+          </div>
+
+          <!-- 知識節點熟練度分析 -->
+          ${Object.keys(nodeAgg).length > 0 ? `
+            <div class="card-surface rounded-3xl border-2 p-5 shadow-sm space-y-3">
+              <h3 class="font-black text-lg">🎯 各知識節點熟練度（紅黃綠燈）</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${Object.entries(nodeAgg).sort().map(([name, val]) => {
+                  const pct = Math.round((val.correct / val.total) * 100);
+                  const badge = pct >= 80 ? "🟢 很熟練" : pct >= 60 ? "🟡 再加油" : "🔴 需要複習";
+                  const barCol = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-400" : "bg-rose-500";
+                  return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border">
+                      <div class="flex justify-between items-center text-sm font-bold mb-1.5">
+                        <span>${name}</span>
+                        <span class="text-xs">${badge} (${pct}%)</span>
+                      </div>
+                      <div class="h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full ${barCol} rounded-full" style="width:${pct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- 歷史練習明細表 -->
+          ${filtered.length > 0 ? `
+            <div class="card-surface rounded-3xl border-2 p-5 shadow-sm space-y-3">
+              <h3 class="font-black text-lg">📋 每次練習詳細紀錄（共 ${filtered.length} 筆）</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                  <thead>
+                    <tr class="border-b-2 text-slate-500">
+                      <th class="py-2 px-2">時間</th>
+                      <th class="py-2 px-2">單元</th>
+                      <th class="py-2 px-2">模式</th>
+                      <th class="py-2 px-2">答對題數</th>
+                      <th class="py-2 px-2 text-right">分數</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${[...filtered].reverse().map(r => {
+                      const u = UNITS.find(x => x.id === r.unitId);
+                      const scoreCol = r.score >= 80 ? "text-emerald-600" : r.score >= 60 ? "text-amber-600" : "text-rose-600";
+                      return `
+                        <tr class="border-b border-slate-100 hover:bg-slate-50">
+                          <td class="py-2.5 px-2 text-slate-500 whitespace-nowrap">${r.dateStr}</td>
+                          <td class="py-2.5 px-2 font-bold whitespace-nowrap">${u ? u.icon + ' ' + u.shortTitle + ' ' + u.title : ''}</td>
+                          <td class="py-2.5 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded-lg bg-slate-100 text-xs font-bold">${r.mode}</span></td>
+                          <td class="py-2.5 px-2 font-medium">${r.correct} / ${r.total}</td>
+                          <td class="py-2.5 px-2 text-right font-black text-base ${scoreCol}">${r.score} 分</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function buildTrendChartSVG(recs) {
+      const W = 680, H = 260;
+      const padL = 46, padR = 26, padT = 24, padB = 42;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+
+      const pts = recs.map((r, i) => {
+        const x = recs.length === 1 ? padL + chartW / 2 : padL + (i / (recs.length - 1)) * chartW;
+        const y = padT + chartH - (r.score / 100) * chartH;
+        return { x, y, r };
+      });
+
+      const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      const areaD = pts.length > 1
+        ? `${lineD} L ${pts[pts.length-1].x.toFixed(1)} ${padT + chartH} L ${pts[0].x.toFixed(1)} ${padT + chartH} Z`
+        : "";
+
+      const y80 = padT + chartH - 0.8 * chartH;
+      const y60 = padT + chartH - 0.6 * chartH;
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-auto">
+          <defs>
+            <linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <!-- Y軸格線 -->
+          ${[0, 20, 40, 60, 80, 100].map(val => {
+            const y = padT + chartH - (val / 100) * chartH;
+            return `
+              <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />
+              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-weight="700">${val}</text>
+            `;
+          }).join("")}
+          <!-- 80分優秀線 -->
+          <line x1="${padL}" y1="${y80}" x2="${W - padR}" y2="${y80}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,4" />
+          <!-- 60分及格線 -->
+          <line x1="${padL}" y1="${y60}" x2="${W - padR}" y2="${y60}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,4" />
+
+          ${areaD ? `<path d="${areaD}" fill="url(#scoreGrad)" />` : ""}
+          ${pts.length > 1 ? `<path d="${lineD}" fill="none" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />` : ""}
+
+          <!-- 資料點與分數標籤 -->
+          ${pts.map((p, idx) => `
+            <circle cx="${p.x}" cy="${p.y}" r="6.5" fill="#ffffff" stroke="#4f46e5" stroke-width="3.5" />
+            <text x="${p.x}" y="${p.y - 12}" text-anchor="middle" font-size="12" fill="#312e81" font-weight="900">${p.r.score}</text>
+            <text x="${p.x}" y="${padT + chartH + 18}" text-anchor="middle" font-size="10" fill="#64748b" font-weight="700">第${idx+1}次</text>
+            <text x="${p.x}" y="${padT + chartH + 31}" text-anchor="middle" font-size="9" fill="#94a3b8">U${p.r.unitId}</text>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    function clearAllRecords() {
+      openConfirmModal("清除所有學習紀錄？", "這會刪除所有的練習成績曲線與錯題紀錄，無法復原喔！", () => {
+        appData.records = [];
+        appData.wrongPool = { 5: [], 6: [], 7: [], 8: [] };
+        saveData();
+        showToast("已清除所有學習紀錄");
+        renderStats(document.getElementById("app-main"));
+      });
+    }
+
+    /*************************************************************************
+     * 12. 平板分享與匯出/匯入功能 (使用 execCommand('copy') 確保相容性)
+     *************************************************************************/
+    function openShareModal() {
+      document.getElementById("share-url-input").value = window.location.href;
+      document.getElementById("import-box").classList.add("hidden");
+      const m = document.getElementById("share-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeShareModal() {
+      const m = document.getElementById("share-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("✅ 已複製到剪貼簿！");
+      } catch (e) {
+        showToast("複製失敗，請手動選取複製");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyShareUrl() {
+      copyTextFallback(window.location.href);
+    }
+
+    function exportRecords() {
+      const code = JSON.stringify(appData);
+      copyTextFallback(code);
+    }
+
+    function toggleImportBox() {
+      document.getElementById("import-box").classList.toggle("hidden");
+    }
+
+    function importRecords() {
+      const raw = document.getElementById("import-textarea").value.trim();
+      if (!raw) {
+        showToast("請先貼上紀錄碼");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.records)) throw new Error("格式錯誤");
+        appData = {
+          ...appData,
+          ...parsed,
+          wrongPool: { 5: [], 6: [], 7: [], 8: [], ...(parsed.wrongPool || {}) }
+        };
+        saveData();
+        applySettings();
+        closeShareModal();
+        showToast("🎉 成功匯入學習紀錄！");
+        switchTab(currentTab);
+      } catch (e) {
+        showToast("❌ 紀錄碼格式不正確，請重新確認");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /*************************************************************************
+     * 13. 啟動應用程式
+     *************************************************************************/
+    window.onload = function () {
+      loadData();
+      switchTab("home");
+    };
+  </script>
+</body>
+</html>
